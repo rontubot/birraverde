@@ -130,7 +130,8 @@ const __dirname = dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const JWT_SECRET = 'birraverde_super_secret_jwt_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'birraverde_super_secret_jwt_2026';
+const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '30d';
 
 // Configurar almacenamiento estático para /uploads y el middleware multer
 const UPLOADS_DIR = join(__dirname, 'uploads');
@@ -814,12 +815,12 @@ const authenticateToken = (req, res, next) => {
 
   jwt.verify(token, JWT_SECRET, async (err, decodedUser) => {
     if (err) {
-      return res.status(403).json({ error: 'Token inválido o expirado.' });
+      return res.status(401).json({ error: 'Token inválido o expirado.', expired: true });
     }
     try {
       const user = await dbGetUserById(decodedUser.id);
       if (!user) {
-        return res.status(404).json({ error: 'Usuario no encontrado.' });
+        return res.status(401).json({ error: 'Usuario no encontrado o sesión expirada.', expired: true });
       }
       req.user = user;
       next();
@@ -1176,7 +1177,7 @@ app.post('/api/auth/login', async (req, res) => {
       return res.status(401).json({ error: 'Correo o contraseña incorrectos.' });
     }
 
-    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
+    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 
     res.json({
       token,
@@ -1196,7 +1197,14 @@ app.post('/api/auth/login', async (req, res) => {
 app.get('/api/auth/me', authenticateToken, async (req, res) => {
   try {
     const userBand = await dbGetUserBand(req.user.id);
+    // Renovar token para extender la sesión por otros 30 días de forma continua (sliding session)
+    const refreshedToken = jwt.sign(
+      { id: req.user.id, email: req.user.email },
+      JWT_SECRET,
+      { expiresIn: JWT_EXPIRES_IN }
+    );
     res.json({
+      token: refreshedToken,
       user: {
         id: req.user.id,
         name: req.user.name,

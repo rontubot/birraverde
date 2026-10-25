@@ -251,7 +251,16 @@
         // Nav auth
         try {
             const meRes = await fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` } });
-            if (!meRes.ok) { window.location.href = '/login'; return; }
+            if (!meRes.ok) { 
+                localStorage.removeItem('birraverde_token');
+                localStorage.removeItem('birraverde_user');
+                window.location.href = '/login'; 
+                return; 
+            }
+            const meData = await meRes.json();
+            if (meData.token) {
+                localStorage.setItem('birraverde_token', meData.token);
+            }
             const logoutBtn = document.getElementById('logoutBtn');
             if (logoutBtn) {
                 logoutBtn.onclick = () => {

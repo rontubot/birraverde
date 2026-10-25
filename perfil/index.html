@@ -816,13 +816,25 @@
     <script src="/alerts.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const token = localStorage.getItem('birraverde_token');
+            let token = localStorage.getItem('birraverde_token');
             const cachedUser = JSON.parse(localStorage.getItem('birraverde_user') || '{}');
 
             if (!token) {
                 window.location.href = '/login';
                 return;
             }
+
+            // Interceptor global: si la sesión expira o es rechazada con 401, limpiar y redirigir
+            const originalFetch = window.fetch;
+            window.fetch = async (...args) => {
+                const response = await originalFetch(...args);
+                if (response.status === 401 && args[0] && typeof args[0] === 'string' && args[0].startsWith('/api/')) {
+                    localStorage.removeItem('birraverde_token');
+                    localStorage.removeItem('birraverde_user');
+                    window.location.href = '/login';
+                }
+                return response;
+            };
 
             let currentUser = cachedUser;
             let allBookingsCached = [];
@@ -902,21 +914,31 @@
 
             renderProfileInfo();
 
-            // Fetch profile data from API to sync roles
+            // Fetch profile data from API to sync roles y renovar sesión automáticamente
             const fetchMe = async () => {
                 try {
+                    const currentToken = localStorage.getItem('birraverde_token') || token;
+                    if (!currentToken) {
+                        window.location.href = '/login';
+                        return;
+                    }
                     const response = await fetch('/api/auth/me', {
-                        headers: { 'Authorization': `Bearer ${token}` }
+                        headers: { 'Authorization': `Bearer ${currentToken}` }
                     });
                     if (response.ok) {
                         const data = await response.json();
                         currentUser = data.user;
+                        if (data.token) {
+                            token = data.token;
+                            localStorage.setItem('birraverde_token', data.token);
+                        }
                         localStorage.setItem('birraverde_user', JSON.stringify(currentUser));
                         renderProfileInfo();
                         loadDataBasedOnRole();
-                    } else if (response.status === 401) {
-                        // Expired token
+                    } else if (response.status === 401 || response.status === 403) {
+                        // Sesión inválida o expirada tras tiempo sin actividad
                         localStorage.removeItem('birraverde_token');
+                        localStorage.removeItem('birraverde_user');
                         window.location.href = '/login';
                     }
                 } catch (e) {
@@ -2469,6 +2491,18 @@
 
             // Initial fetch
             fetchMe();
+
+            // Renovar sesión automáticamente cuando el usuario regresa a la pestaña o periódicamente
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible' && localStorage.getItem('birraverde_token')) {
+                    fetchMe();
+                }
+            });
+            setInterval(() => {
+                if (localStorage.getItem('birraverde_token')) {
+                    fetchMe();
+                }
+            }, 6 * 60 * 60 * 1000); // Refresco proactivo cada 6 horas
 
             // Hamburger menu toggle
             const hb = document.getElementById('hamburger');

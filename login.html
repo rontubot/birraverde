@@ -95,9 +95,21 @@
                 alert('✅ Registro exitoso. Ahora puedes iniciar sesión.');
             }
 
-            // Si ya está logueado, redirigir
-            if (localStorage.getItem('birraverde_token')) {
-                window.location.href = '/perfil/';
+            // Si ya está logueado con sesión activa, redirigir al perfil
+            const existingToken = localStorage.getItem('birraverde_token');
+            if (existingToken) {
+                fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${existingToken}` } })
+                    .then(res => {
+                        if (res.ok) {
+                            window.location.href = '/perfil/';
+                        } else {
+                            localStorage.removeItem('birraverde_token');
+                            localStorage.removeItem('birraverde_user');
+                        }
+                    })
+                    .catch(() => {
+                        window.location.href = '/perfil/';
+                    });
             }
 
             const form = document.getElementById('loginForm');

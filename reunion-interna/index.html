@@ -267,6 +267,12 @@
                     const response = await fetch('/api/internal/users', {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
+                    if (response.status === 401 || response.status === 403) {
+                        localStorage.removeItem('birraverde_token');
+                        localStorage.removeItem('birraverde_user');
+                        window.location.href = '/login';
+                        return;
+                    }
                     if (response.ok) {
                         const users = await response.json();
                         // Filtrar al propio usuario logueado para no autoinvitarse
@@ -435,6 +441,12 @@
                         body: fd
                     });
                     
+                    if (res.status === 401 || res.status === 403) {
+                        localStorage.removeItem('birraverde_token');
+                        localStorage.removeItem('birraverde_user');
+                        window.location.href = '/login';
+                        return;
+                    }
                     const resJ = await res.json();
                     if (res.ok) {
                         successMessage.style.display = 'block';

@@ -331,6 +331,12 @@
                 });
 
                 if (!response.ok) {
+                    if (response.status === 401 || response.status === 403) {
+                        localStorage.removeItem('birraverde_token');
+                        localStorage.removeItem('birraverde_user');
+                        window.location.href = '/login';
+                        return;
+                    }
                     const errData = await response.json();
                     document.getElementById('loader').innerHTML = `<p style="color: #ff4444;">⚠️ Error: ${errData.error || 'No se pudo cargar la información.'}</p>`;
                     return;
