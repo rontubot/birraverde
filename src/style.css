@@ -254,11 +254,214 @@ nav .container {
 }
 
 /* Booking Form Section */
+.booking-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .booking-layout-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
 .booking-section {
   background: var(--bg-card);
-  border-radius: 32px;
-  padding: 4rem;
+  border-radius: 28px;
+  padding: 2.5rem;
   border: 1px solid var(--glass-border);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Calendar Styles */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.calendar-month-year {
+  font-size: clamp(1rem, 3.5vw, 1.25rem);
+  font-weight: 700;
+  text-align: center;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  color: var(--text-main);
+  text-transform: capitalize;
+}
+
+.cal-nav-btn {
+  padding: 0.4rem 0.85rem !important;
+  min-width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cal-nav-btn:hover {
+  background: rgba(0, 255, 65, 0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Calendar Days (Headers) & Grid (Dates) */
+.calendar-days,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.calendar-days {
+  margin-bottom: 0.5rem;
+}
+
+.calendar-days > div {
+  font-size: clamp(0.68rem, 2.3vw, 0.85rem);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 4px 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.78rem, 2.5vw, 0.95rem);
+  font-weight: 500;
+  border-radius: 8px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+}
+
+.calendar-day:hover:not(.disabled):not(.selected) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.calendar-day.selected {
+  background: var(--primary) !important;
+  color: #000 !important;
+  font-weight: 700;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.4);
+}
+
+.calendar-day.disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  pointer-events: none;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.03);
+}
+
+.calendar-day-empty {
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Time Slots */
+.time-grid-container {
+  margin-top: 2.5rem;
+}
+
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.time-slot {
+  padding: 10px 4px;
+  text-align: center;
+  border-radius: 8px;
+  font-size: clamp(0.78rem, 2.2vw, 0.9rem);
+  border: 1px solid var(--glass-border);
+  transition: all 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  user-select: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.time-slot-available {
+  cursor: pointer;
+  background: var(--glass);
+  color: #fff;
+}
+
+.time-slot-available:hover {
+  border-color: var(--primary);
+  background: rgba(0, 255, 65, 0.1);
+  transform: translateY(-1px);
+}
+
+.time-slot.selected,
+.time-slot-available.selected {
+  background: var(--primary) !important;
+  color: #000 !important;
+  font-weight: 700;
+  border-color: var(--primary) !important;
+}
+
+.time-slot-occupied {
+  cursor: not-allowed;
+  opacity: 0.35;
+  background: #222;
+  color: var(--text-muted);
 }
 
 .form-group {
@@ -505,17 +708,62 @@ input:focus, select:focus, textarea:focus {
   }
 
   .container {
-    padding: 0 1.5rem;
+    padding: 0 1.25rem;
   }
 
   /* Booking page responsive */
   .booking-section {
-    padding: 1.5rem;
+    padding: 1.5rem 1.25rem;
     border-radius: 20px;
   }
 
   .grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+
+  .booking-section {
+    padding: 1.25rem 0.75rem;
+    border-radius: 16px;
+  }
+
+  .calendar-days,
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    border-radius: 6px;
+  }
+
+  .time-slots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 0 0.5rem;
+  }
+
+  .booking-section {
+    padding: 1rem 0.5rem;
+    border-radius: 14px;
+  }
+
+  .calendar-days,
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .calendar-day {
+    border-radius: 5px;
   }
 }
 

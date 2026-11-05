@@ -34,25 +34,25 @@
 
     <main class="section">
         <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 3rem;">
+            <div class="booking-layout-grid">
                 <!-- Left Side: Calendar & Time Grid -->
                 <div class="reveal">
-                    <div class="booking-section" style="padding: 2rem;">
+                    <div class="booking-section">
                         <h3 style="margin-bottom: 2rem;">Disponibilidad de Sala</h3>
-                        <div id="calendar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                            <button id="prevMonth" class="btn btn-outline" style="padding: 0.5rem 1rem;">&lt;</button>
-                            <h4 id="currentMonthYear"></h4>
-                            <button id="nextMonth" class="btn btn-outline" style="padding: 0.5rem 1rem;">&gt;</button>
+                        <div id="calendar-header" class="calendar-header">
+                            <button id="prevMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes anterior">&lt;</button>
+                            <h4 id="currentMonthYear" class="calendar-month-year"></h4>
+                            <button id="nextMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes siguiente">&gt;</button>
                         </div>
-                        <div id="calendar-days" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+                        <div id="calendar-days" class="calendar-days">
                             <div>Dom</div><div>Lun</div><div>Mar</div><div>Mie</div><div>Jue</div><div>Vie</div><div>Sab</div>
                         </div>
-                        <div id="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 0.5rem;">
+                        <div id="calendar-grid" class="calendar-grid">
                         </div>
 
-                        <div id="time-grid-container" style="margin-top: 3rem; display: none;">
+                        <div id="time-grid-container" class="time-grid-container" style="display: none;">
                             <h4 id="selected-date-label" style="margin-bottom: 1.5rem; color: var(--primary);"></h4>
-                            <div id="time-slots" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;">
+                            <div id="time-slots" class="time-slots-grid">
                             </div>
                         </div>
                     </div>
@@ -300,26 +300,41 @@
                 const firstDay = new Date(year, month, 1).getDay();
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
 
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const fragment = document.createDocumentFragment();
+
                 for (let i = 0; i < firstDay; i++) {
-                    calendarGrid.innerHTML += '<div></div>';
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'calendar-day-empty';
+                    fragment.appendChild(emptyCell);
                 }
 
                 for (let i = 1; i <= daysInMonth; i++) {
                     const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day';
                     dayEl.innerText = i;
-                    dayEl.style.cssText = 'padding: 10px; cursor: pointer; border-radius: 8px; transition: 0.3s; background: var(--glass); border: 1px solid var(--glass-border); text-align: center;';
                     
-                    const dayString = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-                    
-                    dayEl.onclick = () => selectDate(i, dayString);
-                    
-                    if (selectedDay === i) {
-                        dayEl.style.background = 'var(--primary)';
-                        dayEl.style.color = '#000';
+                    const thisDate = new Date(year, month, i);
+                    thisDate.setHours(0, 0, 0, 0);
+                    const isPast = thisDate < today;
+
+                    if (isPast) {
+                        dayEl.classList.add('disabled');
+                    } else {
+                        const dayString = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                        dayEl.onclick = () => selectDate(i, dayString);
                     }
 
-                    calendarGrid.appendChild(dayEl);
+                    if (selectedDay === i) {
+                        dayEl.classList.add('selected');
+                    }
+
+                    fragment.appendChild(dayEl);
                 }
+
+                calendarGrid.appendChild(fragment);
             };
 
             const selectDate = (day, dateString) => {
@@ -334,6 +349,7 @@
 
             const renderTimeSlots = (dateString) => {
                 timeSlotsGrid.innerHTML = '';
+                const fragment = document.createDocumentFragment();
                 
                 for (let hour = 8; hour <= 20; hour++) {
                     const time = `${String(hour).padStart(2, '0')}:00`;
@@ -348,37 +364,32 @@
                     
                     const slot = document.createElement('div');
                     slot.innerText = time;
-                    slot.style.cssText = `
-                        padding: 12px; 
-                        text-align: center; 
-                        border-radius: 8px; 
-                        font-size: 0.9rem;
-                        border: 1px solid var(--glass-border);
-                        cursor: ${isOccupied ? 'not-allowed' : 'pointer'};
-                        opacity: ${isOccupied ? '0.3' : '1'};
-                        background: ${isOccupied ? '#333' : 'var(--glass)'};
-                    `;
 
                     if (!isOccupied) {
-                        slot.classList.add('time-slot-available');
+                        slot.className = 'time-slot time-slot-available';
                         slot.onclick = () => selectTime(time, slot);
                     } else {
+                        slot.className = 'time-slot time-slot-occupied';
                         const label = document.createElement('span');
                         label.innerText = ' (Ocupado)';
-                        label.style.fontSize = '0.6rem';
+                        label.style.fontSize = '0.65rem';
                         label.style.display = 'block';
                         slot.appendChild(label);
                     }
 
-                    timeSlotsGrid.appendChild(slot);
+                    fragment.appendChild(slot);
                 }
+
+                timeSlotsGrid.appendChild(fragment);
             };
 
             window.selectTime = (time, element) => {
                 document.querySelectorAll('.time-slot-available').forEach(el => {
-                    el.style.background = 'var(--glass)';
-                    el.style.color = '#fff';
+                    el.classList.remove('selected');
+                    el.style.background = '';
+                    el.style.color = '';
                 });
+                element.classList.add('selected');
                 element.style.background = 'var(--primary)';
                 element.style.color = '#000';
                 document.getElementById('selectedTime').value = time;

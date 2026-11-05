@@ -119,25 +119,25 @@
                 <p style="color: var(--text-muted);">Organiza y convoca a tu equipo a una reunión en el estudio.</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+            <div class="booking-layout-grid">
                 <!-- Left Side: Calendar & Time Grid -->
                 <div class="reveal">
-                    <div class="booking-section" style="padding: 2rem;">
+                    <div class="booking-section">
                         <h3 style="margin-bottom: 2rem;">Disponibilidad de Sala</h3>
-                        <div id="calendar-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                            <button id="prevMonth" class="btn btn-outline" style="padding: 0.5rem 1rem;">&lt;</button>
-                            <h4 id="currentMonthYear"></h4>
-                            <button id="nextMonth" class="btn btn-outline" style="padding: 0.5rem 1rem;">&gt;</button>
+                        <div id="calendar-header" class="calendar-header">
+                            <button id="prevMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes anterior">&lt;</button>
+                            <h4 id="currentMonthYear" class="calendar-month-year"></h4>
+                            <button id="nextMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes siguiente">&gt;</button>
                         </div>
-                        <div id="calendar-days" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; font-size: 0.8rem; color: var(--text-muted);">
+                        <div id="calendar-days" class="calendar-days">
                             <div>Dom</div><div>Lun</div><div>Mar</div><div>Mie</div><div>Jue</div><div>Vie</div><div>Sab</div>
                         </div>
-                        <div id="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 0.5rem;">
+                        <div id="calendar-grid" class="calendar-grid">
                         </div>
 
-                        <div id="time-grid-container" style="margin-top: 3rem; display: none;">
+                        <div id="time-grid-container" class="time-grid-container" style="display: none;">
                             <h4 id="selected-date-label" style="margin-bottom: 1.5rem; color: var(--primary);"></h4>
-                            <div id="time-slots" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px;">
+                            <div id="time-slots" class="time-slots-grid">
                             </div>
                         </div>
                     </div>
@@ -329,16 +329,42 @@
                 monthYearLabel.innerText = `${months[m]} ${y}`;
                 const firstDay = new Date(y, m, 1).getDay();
                 const daysInMonth = new Date(y, m + 1, 0).getDate();
-                for (let i = 0; i < firstDay; i++) calendarGrid.innerHTML += '<div></div>';
+                
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                const fragment = document.createDocumentFragment();
+
+                for (let i = 0; i < firstDay; i++) {
+                    const emptyCell = document.createElement('div');
+                    emptyCell.className = 'calendar-day-empty';
+                    fragment.appendChild(emptyCell);
+                }
+
                 for (let i = 1; i <= daysInMonth; i++) {
                     const dEl = document.createElement('div');
+                    dEl.className = 'calendar-day';
                     dEl.innerText = i;
-                    dEl.style.cssText = 'padding: 10px; cursor: pointer; border-radius: 8px; transition: 0.3s; background: var(--glass); border: 1px solid var(--glass-border); text-align: center;';
-                    const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-                    dEl.onclick = () => selectDate(i, ds);
-                    if (selectedDay === i) { dEl.style.background = 'var(--primary)'; dEl.style.color = '#000'; }
-                    calendarGrid.appendChild(dEl);
+                    
+                    const thisDate = new Date(y, m, i);
+                    thisDate.setHours(0, 0, 0, 0);
+                    const isPast = thisDate < today;
+
+                    if (isPast) {
+                        dEl.classList.add('disabled');
+                    } else {
+                        const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                        dEl.onclick = () => selectDate(i, ds);
+                    }
+
+                    if (selectedDay === i) {
+                        dEl.classList.add('selected');
+                    }
+
+                    fragment.appendChild(dEl);
                 }
+
+                calendarGrid.appendChild(fragment);
             };
 
             const selectDate = (day, ds) => {
@@ -352,6 +378,7 @@
 
             const renderTimeSlots = (ds) => {
                 timeSlotsGrid.innerHTML = '';
+                const fragment = document.createDocumentFragment();
                 
                 for (let h = 8; h <= 20; h++) {
                     const t = `${String(h).padStart(2, '0')}:00`;
@@ -366,23 +393,29 @@
                     
                     const slot = document.createElement('div');
                     slot.innerText = t;
-                    slot.style.cssText = `padding: 12px; text-align: center; border-radius: 8px; font-size: 0.9rem; border: 1px solid var(--glass-border); cursor: ${isOccupied ? 'not-allowed' : 'pointer'}; opacity: ${isOccupied ? '0.3' : '1'}; background: ${isOccupied ? '#333' : 'var(--glass)'};`;
                     if (!isOccupied) {
-                        slot.classList.add('time-slot-available');
+                        slot.className = 'time-slot time-slot-available';
                         slot.onclick = () => selectTime(t, slot);
                     } else {
+                        slot.className = 'time-slot time-slot-occupied';
                         const l = document.createElement('span');
                         l.innerText = ' (Ocupado)';
-                        l.style.fontSize = '0.6rem';
+                        l.style.fontSize = '0.65rem';
                         l.style.display = 'block';
                         slot.appendChild(l);
                     }
-                    timeSlotsGrid.appendChild(slot);
+                    fragment.appendChild(slot);
                 }
+                timeSlotsGrid.appendChild(fragment);
             };
 
             window.selectTime = (t, el) => {
-                document.querySelectorAll('.time-slot-available').forEach(e => { e.style.background = 'var(--glass)'; e.style.color = '#fff'; });
+                document.querySelectorAll('.time-slot-available').forEach(e => {
+                    e.classList.remove('selected');
+                    e.style.background = '';
+                    e.style.color = '';
+                });
+                el.classList.add('selected');
                 el.style.background = 'var(--primary)';
                 el.style.color = '#000';
                 document.getElementById('selectedTime').value = t;
