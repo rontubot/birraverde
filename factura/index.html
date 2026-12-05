@@ -338,7 +338,7 @@
             <div class="inv-body">
                 <div class="inv-info-grid">
                     <div>
-                        <div class="inv-section-label">Facturado a</div>
+                        <div class="inv-section-label" id="invCounterpartyLabel">Facturado a</div>
                         <div class="inv-client-name" id="invClientName">-</div>
                         <div class="inv-detail-line" id="invClientTax"></div>
                         <div class="inv-detail-line" id="invClientEmail"></div>
@@ -397,6 +397,7 @@
     </main>
 
     <script src="/alerts.js"></script>
+    <script src="/nav-ui.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const token = localStorage.getItem('birraverde_token');
@@ -458,11 +459,21 @@
                 document.getElementById('invPayMethod').textContent = inv.paymentMethod || 'Transferencia Bancaria';
                 document.getElementById('invCurrency').textContent = inv.currency === 'USD' ? 'Dólares (USD)' : 'Pesos Argentinos (ARS)';
 
+                const isExp = inv.direction === 'expense';
                 const isPaid = inv.paymentStatus === 'Pagado';
+
+                const cpLabel = document.getElementById('invCounterpartyLabel');
+                if (cpLabel) cpLabel.textContent = isExp ? 'Proveedor / Destinatario' : 'Facturado a';
+
                 document.getElementById('invStatusBadge').innerHTML = `
-                    <span class="status-stamp ${isPaid ? 'stamp-paid' : 'stamp-pending'}">
-                        ${isPaid ? '✓ PAGADO' : '● PENDIENTE'}
-                    </span>
+                    <div style="display: inline-flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; margin-top: 0.5rem;">
+                        <span class="status-stamp" style="margin-top: 0; background: ${isExp ? '#fee2e2' : '#e0f2fe'}; color: ${isExp ? '#b91c1c' : '#0369a1'}; border: 1px solid ${isExp ? '#fca5a5' : '#7dd3fc'};">
+                            ${isExp ? '▼ EGRESO' : '▲ INGRESO'}
+                        </span>
+                        <span class="status-stamp ${isPaid ? 'stamp-paid' : 'stamp-pending'}" style="margin-top: 0;">
+                            ${isPaid ? '✓ PAGADO' : '● PENDIENTE'}
+                        </span>
+                    </div>
                 `;
 
                 const tbody = document.getElementById('invItemsBody');
@@ -489,8 +500,11 @@
                     document.getElementById('invTaxAmount').textContent = money(inv.taxAmount);
                 }
 
-                document.getElementById('invTotalCaption').textContent = isPaid ? 'TOTAL PAGADO' : 'TOTAL A PAGAR';
+                document.getElementById('invTotalCaption').textContent = isExp
+                    ? (isPaid ? 'TOTAL EGRESO PAGADO' : 'TOTAL EGRESO')
+                    : (isPaid ? 'TOTAL PAGADO' : 'TOTAL A PAGAR');
                 document.getElementById('invTotal').textContent = money(inv.total);
+                if (isExp) document.getElementById('invTotal').style.color = '#f87171';
 
                 if (inv.notes && inv.notes.trim()) {
                     const nb = document.getElementById('invNotesBox');

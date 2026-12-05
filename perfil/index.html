@@ -894,13 +894,6 @@
                 <li><a href="/servicios/">Servicios</a></li>
                 <li><a href="/sello/">Sello</a></li>
                 <li><a href="/sala/">Reservar Sala</a></li>
-                <li>
-                    <button type="button" id="navBellBtn" class="nav-notif-btn" title="Notificaciones" aria-label="Notificaciones">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-                        <span id="navBellBadge" class="nav-notif-badge">0</span>
-                    </button>
-                </li>
-                <li><button id="logoutBtn" class="btn btn-outline btn-sm">Cerrar Sesión</button></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menú">
                 <span></span><span></span><span></span>
@@ -1223,6 +1216,16 @@
                                     <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); font-weight: 500;">PDF Imprimible + Envío por Correo</span>
                                 </h3>
 
+                                <div style="display: flex; gap: 0.5rem; margin-bottom: 0.9rem; flex-wrap: wrap;" id="invDirectionGroup">
+                                    <button type="button" class="seg-btn active" id="btnInvDirIncome" data-dir="income" style="flex: 1; justify-content: center; border: 1px solid rgba(0,255,65,0.35);">
+                                        ▲ Ingreso (Factura a Cliente)
+                                    </button>
+                                    <button type="button" class="seg-btn" id="btnInvDirExpense" data-dir="expense" style="flex: 1; justify-content: center; border: 1px solid rgba(255,255,255,0.1);">
+                                        ▼ Egreso (Orden de Compra / Contra-factura)
+                                    </button>
+                                    <input type="hidden" id="invDirection" value="income">
+                                </div>
+
                                 <div class="form-grid-4" style="margin-bottom: 0.75rem;">
                                     <div class="field-box">
                                         <label for="invType">Comprobante</label>
@@ -1230,6 +1233,8 @@
                                             <option value="Factura C">Factura C</option>
                                             <option value="Recibo de Pago">Recibo de Pago</option>
                                             <option value="Factura B">Factura B</option>
+                                            <option value="Orden de Compra">Orden de Compra</option>
+                                            <option value="Contra-factura / Nota de Crédito">Contra-factura / Nota de Crédito</option>
                                             <option value="Comprobante de Pago">Comprobante de Pago</option>
                                         </select>
                                     </div>
@@ -1258,11 +1263,11 @@
 
                                 <div class="form-grid-4" style="margin-bottom: 0.9rem;">
                                     <div class="field-box">
-                                        <label for="invClientName">Cliente / Banda *</label>
+                                        <label for="invClientName" id="invClientNameLabel">Cliente / Banda *</label>
                                         <input type="text" id="invClientName" required placeholder="Nombre o Razón Social">
                                     </div>
                                     <div class="field-box">
-                                        <label for="invClientEmail">Email del Cliente</label>
+                                        <label for="invClientEmail" id="invClientEmailLabel">Email del Cliente</label>
                                         <input type="email" id="invClientEmail" placeholder="cliente@correo.com">
                                     </div>
                                     <div class="field-box">
@@ -1305,29 +1310,29 @@
                                     </div>
                                 </div>
 
-                                <div class="inv-total-strip">
+                                <div class="inv-total-strip" id="invTotalStrip">
                                     <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); font-family: var(--font-mono);">
                                         <span>Subtotal: <strong id="invCalcSubtotal" style="color: #fff;">$0,00</strong></span>
                                         <span>IVA: <strong id="invCalcTax" style="color: #fff;">$0,00</strong></span>
                                     </div>
-                                    <div style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: var(--primary);">
-                                        TOTAL: <span id="invCalcTotal">$0,00</span>
+                                    <div id="invTotalDisplayWrap" style="font-family: var(--font-mono); font-size: 1.15rem; font-weight: 800; color: var(--primary);">
+                                        <span id="invTotalPrefix">TOTAL INGRESO:</span> <span id="invCalcTotal">$0,00</span>
                                     </div>
                                 </div>
 
                                 <div class="field-box" style="margin-bottom: 0.75rem;">
-                                    <label for="invNotes">Notas para el cliente (Opcional)</label>
+                                    <label for="invNotes">Notas / Referencia (Opcional)</label>
                                     <input type="text" id="invNotes" placeholder="Ej: Gracias por grabar en Birraverde Studio. Pago recibido correctamente.">
                                 </div>
 
                                 <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.9rem; font-size: 0.82rem; color: #d1d5db;">
                                     <label style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;">
                                         <input type="checkbox" id="invSyncAccounting" checked style="width: auto;">
-                                        Registrar automáticamente como Ingreso en Contabilidad
+                                        <span id="invSyncLabel">Registrar automáticamente como Ingreso en el Libro Contable</span>
                                     </label>
                                     <label style="display: inline-flex; align-items: center; gap: 0.45rem; cursor: pointer;">
                                         <input type="checkbox" id="invSendEmail" style="width: auto;">
-                                        Enviar factura al correo del cliente al emitir
+                                        Enviar comprobante por correo al emitir
                                     </label>
                                 </div>
 
@@ -1555,6 +1560,7 @@
     </div>
 
     <script src="/alerts.js"></script>
+    <script src="/nav-ui.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const PAGE_SIZE = 10;
@@ -1753,14 +1759,11 @@
                 }
             };
 
+            window.bvSwitchTab = switchToTab;
+
             document.querySelectorAll('.nav-item').forEach(tab => {
                 tab.addEventListener('click', () => switchToTab(tab.getAttribute('data-target')));
             });
-
-            const navBellBtn = document.getElementById('navBellBtn');
-            if (navBellBtn) {
-                navBellBtn.onclick = () => switchToTab('tab-notifications');
-            }
 
             // --- PROFILE RENDERING ---
             const renderProfileInfo = () => {
@@ -1859,6 +1862,8 @@
                     const qTab = new URLSearchParams(window.location.search).get('tab');
                     if (qTab === 'notifications') {
                         switchToTab('tab-notifications');
+                    } else if (qTab === 'account') {
+                        switchToTab('tab-account');
                     } else if (qTab === 'accounting' && (currentUser.role === 'admin' || currentUser.role === 'contabilidad')) {
                         switchToTab('tab-accounting');
                     } else if (qTab === 'room-requests' && currentUser.role === 'admin') {
@@ -1886,6 +1891,7 @@
                             localStorage.setItem('birraverde_token', data.token);
                         }
                         localStorage.setItem('birraverde_user', JSON.stringify(currentUser));
+                        if (window.bvNavUI) window.bvNavUI.syncUser(currentUser);
                         renderProfileInfo();
                         loadDataBasedOnRole();
                     } else if (response.status === 401 || response.status === 403) {
@@ -1923,11 +1929,15 @@
                         allNotificationsCached = data.notifications || [];
                         updateNotificationBadges(data.unreadCount || 0);
                         renderNotifications();
+                        if (window.bvNavUI && window.bvNavUI.setNotifications) {
+                            window.bvNavUI.setNotifications(allNotificationsCached, data.unreadCount || 0);
+                        }
                     }
                 } catch (e) {
                     console.error(e);
                 }
             };
+            window.bvRefreshDashboardNotifications = fetchNotifications;
 
             const renderNotifications = () => {
                 const listEl = document.getElementById('notificationsList');
@@ -3081,6 +3091,44 @@
             document.getElementById('invTaxRate').addEventListener('change', recalcInvoiceTotals);
             document.getElementById('invCurrency').addEventListener('change', recalcInvoiceTotals);
 
+            // Toggle Ingreso / Egreso (Contra-factura / Orden de Compra)
+            const setInvoiceDirection = (dir) => {
+                const isExp = dir === 'expense';
+                document.getElementById('invDirection').value = isExp ? 'expense' : 'income';
+                const btnInc = document.getElementById('btnInvDirIncome');
+                const btnExp = document.getElementById('btnInvDirExpense');
+
+                btnInc.classList.toggle('active', !isExp);
+                btnExp.classList.toggle('active', isExp);
+                btnInc.style.background = !isExp ? 'var(--primary)' : 'transparent';
+                btnInc.style.color = !isExp ? '#000' : 'var(--text-muted)';
+                btnInc.style.borderColor = !isExp ? 'var(--primary)' : 'rgba(255,255,255,0.1)';
+                btnExp.style.background = isExp ? '#ef4444' : 'transparent';
+                btnExp.style.color = isExp ? '#fff' : 'var(--text-muted)';
+                btnExp.style.borderColor = isExp ? '#ef4444' : 'rgba(255,255,255,0.1)';
+
+                document.getElementById('invClientNameLabel').textContent = isExp ? 'Proveedor / Destinatario *' : 'Cliente / Banda *';
+                document.getElementById('invClientEmailLabel').textContent = isExp ? 'Email del Proveedor' : 'Email del Cliente';
+                document.getElementById('invSyncLabel').textContent = isExp
+                    ? 'Registrar automáticamente como Egreso (contra-factura) en el Libro Contable'
+                    : 'Registrar automáticamente como Ingreso en el Libro Contable';
+                document.getElementById('invTotalPrefix').textContent = isExp ? 'TOTAL EGRESO:' : 'TOTAL INGRESO:';
+                document.getElementById('invTotalDisplayWrap').style.color = isExp ? '#f87171' : 'var(--primary)';
+                const strip = document.getElementById('invTotalStrip');
+                strip.style.background = isExp ? 'rgba(239, 68, 68, 0.08)' : 'rgba(0, 255, 65, 0.06)';
+                strip.style.borderColor = isExp ? 'rgba(239, 68, 68, 0.3)' : 'rgba(0, 255, 65, 0.25)';
+
+                const typeSel = document.getElementById('invType');
+                if (isExp && (typeSel.value === 'Factura C' || typeSel.value === 'Recibo de Pago')) {
+                    typeSel.value = 'Orden de Compra';
+                } else if (!isExp && (typeSel.value === 'Orden de Compra' || typeSel.value === 'Contra-factura / Nota de Crédito')) {
+                    typeSel.value = 'Factura C';
+                }
+            };
+            document.getElementById('btnInvDirIncome').onclick = () => setInvoiceDirection('income');
+            document.getElementById('btnInvDirExpense').onclick = () => setInvoiceDirection('expense');
+            setInvoiceDirection('income');
+
             document.getElementById('invoiceForm').onsubmit = async (e) => {
                 e.preventDefault();
                 const items = [];
@@ -3100,11 +3148,13 @@
 
                 const btnEmit = document.getElementById('btnEmitInvoice');
                 btnEmit.disabled = true;
-                btnEmit.textContent = 'Emitiendo factura...';
+                btnEmit.textContent = 'Emitiendo comprobante...';
 
                 try {
+                    const direction = document.getElementById('invDirection').value || 'income';
                     const payload = {
                         invoiceType: document.getElementById('invType').value,
+                        direction,
                         date: document.getElementById('invDate').value || getArgentinaTodayStr(),
                         paymentMethod: document.getElementById('invPaymentMethod').value,
                         paymentStatus: document.getElementById('invPaymentStatus').value,
@@ -3132,6 +3182,7 @@
                         document.getElementById('invoiceForm').reset();
                         document.getElementById('invDate').value = getArgentinaTodayStr();
                         document.getElementById('invSyncAccounting').checked = true;
+                        setInvoiceDirection('income');
                         invItemsContainer.innerHTML = '';
                         addInvoiceItemRow();
                         pageState.invoices = 1;
@@ -3183,18 +3234,21 @@
                 if (pageState.invoices > totalPages) pageState.invoices = totalPages;
                 const slice = filtered.slice((pageState.invoices - 1) * PAGE_SIZE, pageState.invoices * PAGE_SIZE);
 
-                listEl.innerHTML = slice.map(inv => `
+                listEl.innerHTML = slice.map(inv => {
+                    const isExp = inv.direction === 'expense';
+                    return `
                     <div class="compact-row">
                         <div class="row-main">
                             <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
                                 <span class="mono-chip">${esc(inv.invoiceNumber)}</span>
                                 <span class="row-title">${esc(inv.clientName)}</span>
+                                <span class="role-badge ${isExp ? 'role-admin' : 'role-client'}">${isExp ? 'Egreso' : 'Ingreso'}</span>
                                 <span class="role-badge ${inv.paymentStatus === 'Pagado' ? 'role-client' : 'role-amber'}">${esc(inv.paymentStatus || 'Pagado')}</span>
                             </div>
                             <span class="row-meta">${formatDateStr(inv.date)} · ${esc(inv.invoiceType)} · ${esc(inv.paymentMethod || '')}${inv.clientEmail ? ` · ${esc(inv.clientEmail)}` : ''}</span>
                         </div>
                         <div class="row-amounts">
-                            <span style="color: var(--primary);">${fmtMoney(inv.total, inv.currency)}</span>
+                            <span style="color: ${isExp ? '#f87171' : '#10b981'};">${isExp ? '-' : '+'}${fmtMoney(inv.total, inv.currency)}</span>
                         </div>
                         <div class="row-actions">
                             <a href="/factura/?id=${inv.id}" class="btn-xs btn-xs-primary">Ver / PDF</a>
@@ -3202,7 +3256,8 @@
                             ${currentUser.role === 'admin' ? `<button type="button" class="btn-xs btn-xs-danger btn-del-inv" data-id="${inv.id}" data-num="${esc(inv.invoiceNumber)}">✕</button>` : ''}
                         </div>
                     </div>
-                `).join('');
+                `;
+                }).join('');
 
                 listEl.querySelectorAll('.btn-email-inv').forEach(btn => {
                     btn.onclick = async () => {
@@ -3380,12 +3435,15 @@
                 }
             };
 
-            // Logout
-            document.getElementById('logoutBtn').onclick = () => {
-                localStorage.removeItem('birraverde_token');
-                localStorage.removeItem('birraverde_user');
-                window.location.href = '/';
-            };
+            // Logout (handled inside unified user menu, guard legacy button if present)
+            const logoutBtnEl = document.getElementById('logoutBtn');
+            if (logoutBtnEl) {
+                logoutBtnEl.onclick = () => {
+                    localStorage.removeItem('birraverde_token');
+                    localStorage.removeItem('birraverde_user');
+                    window.location.href = '/';
+                };
+            }
 
             // Initial load & periodic notification refresh
             renderProfileInfo();

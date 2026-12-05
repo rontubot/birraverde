@@ -328,6 +328,7 @@ const initDatabase = async () => {
         id VARCHAR(100) PRIMARY KEY,
         "invoiceNumber" VARCHAR(50) NOT NULL,
         "invoiceType" VARCHAR(50) DEFAULT 'Factura C',
+        direction VARCHAR(20) DEFAULT 'income',
         date VARCHAR(10) NOT NULL,
         "clientName" VARCHAR(255) NOT NULL,
         "clientEmail" VARCHAR(255),
@@ -365,6 +366,7 @@ const initDatabase = async () => {
       await pgPool.query('ALTER TABLE accounting ADD COLUMN IF NOT EXISTS "invoiceId" VARCHAR(100)');
       await pgPool.query('ALTER TABLE accounting ADD COLUMN IF NOT EXISTS deleted BOOLEAN DEFAULT FALSE');
       await pgPool.query('ALTER TABLE accounting ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMP NULL');
+      await pgPool.query('ALTER TABLE invoices ADD COLUMN IF NOT EXISTS direction VARCHAR(20) DEFAULT \'income\'');
       console.log('✅ PostgreSQL schema migrations verified/applied.');
     } catch (migErr) {
       console.error('⚠️ Warning: Error running schema migrations:', migErr.message);
@@ -886,6 +888,7 @@ const dbRestoreAccounting = async (id) => {
 // Invoices
 const parseInvoiceRow = (row) => ({
   ...row,
+  direction: row.direction === 'expense' ? 'expense' : 'income',
   items: typeof row.items === 'string' ? JSON.parse(row.items) : (row.items || []),
   subtotal: Number(row.subtotal || 0),
   discount: Number(row.discount || 0),
@@ -934,14 +937,15 @@ const dbCreateInvoice = async (invoice) => {
   if (isPostgres) {
     await pgPool.query(
       `INSERT INTO invoices (
-        id, "invoiceNumber", "invoiceType", date, "clientName", "clientEmail", "clientPhone", "clientTaxId",
+        id, "invoiceNumber", "invoiceType", direction, date, "clientName", "clientEmail", "clientPhone", "clientTaxId",
         "paymentMethod", "paymentStatus", currency, items, subtotal, discount, "taxRate", "taxAmount", total,
         notes, "accountingId", "createdBy", "createdAt"
-      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21)`,
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)`,
       [
         invoice.id,
         invoice.invoiceNumber,
         invoice.invoiceType,
+        invoice.direction === 'expense' ? 'expense' : 'income',
         invoice.date,
         invoice.clientName,
         invoice.clientEmail || '',
@@ -1014,7 +1018,7 @@ const buildInvoiceEmailHtml = (inv, baseUrl = '') => {
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
         <tr>
           <td style="vertical-align: top; width: 55%;">
-            <div style="font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 1px; margin-bottom: 6px;">Facturado a</div>
+            <div style="font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 1px; margin-bottom: 6px;">${inv.direction === 'expense' ? 'Proveedor / Destinatario' : 'Facturado a'}</div>
             <div style="font-size: 16px; font-weight: 700; color: #111827;">${inv.clientName}</div>
             ${inv.clientTaxId ? `<div style="font-size: 13px; color: #4b5563;">CUIT/DNI: ${inv.clientTaxId}</div>` : ''}
             ${inv.clientEmail ? `<div style="font-size: 13px; color: #4b5563;">${inv.clientEmail}</div>` : ''}
@@ -2197,6 +2201,7 @@ app.post('/api/invoices', authenticateToken, requireRole(['admin', 'contabilidad
   try {
     const {
       invoiceType,
+      direction,
       date,
       clientName,
       clientEmail,
@@ -2213,8 +2218,10 @@ app.post('/api/invoices', authenticateToken, requireRole(['admin', 'contabilidad
       sendEmailToClient
     } = req.body;
 
+    const normalizedDirection = direction === 'expense' ? 'expense' : 'income';
+
     if (!clientName || !String(clientName).trim()) {
-      return res.status(400).json({ error: 'El nombre del cliente es obligatorio.' });
+      return res.status(400).json({ error: 'El nombre del cliente o proveedor es obligatorio.' });
     }
 
     const parsedItems = Array.isArray(items)
@@ -2254,9 +2261,9 @@ app.post('/api/invoices', authenticateToken, requireRole(['admin', 'contabilidad
       await dbCreateAccounting({
         id: accountingId,
         item: `${invoiceNumber} — ${clientName.trim()}`,
-        description: `${invoiceType || 'Factura C'} • ${paymentMethod || 'Transferencia Bancaria'} • ${itemsSummary}`,
-        income: total,
-        expense: 0,
+        description: `${invoiceType || 'Factura C'} (${normalizedDirection === 'expense' ? 'Egreso' : 'Ingreso'}) • ${paymentMethod || 'Transferencia Bancaria'} • ${itemsSummary}`,
+        income: normalizedDirection === 'income' ? total : 0,
+        expense: normalizedDirection === 'expense' ? total : 0,
         date: effectiveDate,
         type: 'Factura',
         invoiceId,
@@ -2268,6 +2275,7 @@ app.post('/api/invoices', authenticateToken, requireRole(['admin', 'contabilidad
       id: invoiceId,
       invoiceNumber,
       invoiceType: invoiceType || 'Factura C',
+      direction: normalizedDirection,
       date: effectiveDate,
       clientName: clientName.trim(),
       clientEmail: (clientEmail || '').trim(),
