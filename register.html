@@ -91,9 +91,17 @@
     <script src="/alerts.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const rawRedirect = params.get('redirect') || '';
+            const safeRedirect = (rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')) ? rawRedirect : '';
+            const loginLink = document.querySelector('a[href="/login"]');
+            if (loginLink && safeRedirect) {
+                loginLink.href = `/login?redirect=${encodeURIComponent(safeRedirect)}`;
+            }
+
             // Si ya está logueado, redirigir
             if (localStorage.getItem('birraverde_token')) {
-                window.location.href = '/perfil/';
+                window.location.href = safeRedirect || '/perfil/';
             }
 
             const form = document.getElementById('registerForm');
@@ -120,7 +128,9 @@
                     const data = await response.json();
 
                     if (response.ok) {
-                        window.location.href = '/login?registered=true';
+                        window.location.href = safeRedirect
+                            ? `/login?registered=true&redirect=${encodeURIComponent(safeRedirect)}`
+                            : '/login?registered=true';
                     } else {
                         errorMessage.innerText = data.error || 'Error al registrarse.';
                         errorMessage.style.display = 'block';

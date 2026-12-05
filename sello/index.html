@@ -96,29 +96,6 @@
                     authLink.href = '/login';
                 }
             }
-
-            // Check role for Reunión Interna nav link
-            const userStr = localStorage.getItem('birraverde_user');
-            if (userStr) {
-                try {
-                    const user = JSON.parse(userStr);
-                    if (user.role === 'admin' || user.role === 'worker') {
-                        const navLinksUl = document.getElementById('navLinks');
-                        if (navLinksUl && !document.getElementById('navInternalMeetingLink')) {
-                            const li = document.createElement('li');
-                            li.id = 'navInternalMeetingLink';
-                            li.innerHTML = '<a href="/reunion-interna/">Reunión Interna</a>';
-                            
-                            const authLink = document.getElementById('navAuthLink');
-                            if (authLink && authLink.parentElement && authLink.parentElement.parentElement === navLinksUl) {
-                                navLinksUl.insertBefore(li, authLink.parentElement);
-                            } else {
-                                navLinksUl.appendChild(li);
-                            }
-                        }
-                    }
-                } catch(e) {}
-            }
         });
 
         // Hamburger menu

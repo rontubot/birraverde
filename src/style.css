@@ -1,16 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 :root {
   --primary: #00ff41;
   --primary-dark: #00cc33;
-  --bg-dark: #050505;
-  --bg-card: #111111;
-  --text-main: #ffffff;
-  --text-muted: #a0a0a0;
+  --bg-dark: #060709;
+  --bg-card: #0d1014;
+  --bg-surface: rgba(16, 19, 24, 0.78);
+  --text-main: #f4f6f8;
+  --text-muted: #8b949e;
   --glass: rgba(255, 255, 255, 0.03);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --font-main: 'Outfit', sans-serif;
-  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {

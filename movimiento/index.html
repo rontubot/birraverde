@@ -229,7 +229,8 @@
                 </div>
 
                 <div class="details-actions">
-                    <a href="/perfil/" class="btn btn-outline">← Volver al Perfil</a>
+                    <a href="/perfil/?tab=accounting" class="btn btn-outline">← Volver al Perfil</a>
+                    <a id="btnOpenRealInvoice" href="#" class="btn btn-primary" style="display: none;">🧾 Ver Factura Real</a>
                     <button onclick="window.print()" class="btn btn-primary">🖨️ Imprimir / PDF</button>
                 </div>
             </div>
@@ -312,8 +313,23 @@
             const p = String(dateStr).slice(0,10).split('-');
             return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : dateStr;
         }
+        function fmtTimestampArg(ts) {
+            if (!ts) return '-';
+            try {
+                return new Intl.DateTimeFormat('es-AR', {
+                    timeZone: 'America/Argentina/Buenos_Aires',
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(new Date(ts));
+            } catch {
+                return fmt(String(ts).slice(0, 10));
+            }
+        }
         function money(val) {
-            return `$${Number(val || 0).toLocaleString('es-ES', { minimumFractionDigits: 2 })}`;
+            return `$${Number(val || 0).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`;
         }
 
         function renderMovement(m) {
@@ -321,10 +337,18 @@
             document.getElementById('loader').style.display  = 'none';
             document.getElementById('content').style.display = 'block';
 
-            const isBanco = m.type === 'Banco';
+            const isBanco = m.type === 'Transferencia' || m.type === 'Banco';
             const badge = document.getElementById('movBadge');
             badge.textContent = m.type || 'Libro';
             badge.className   = `details-badge ${isBanco ? 'badge-banco' : 'badge-libro'}`;
+
+            if (m.invoiceId) {
+                const invBtn = document.getElementById('btnOpenRealInvoice');
+                if (invBtn) {
+                    invBtn.href = `/factura/?id=${m.invoiceId}`;
+                    invBtn.style.display = 'inline-flex';
+                }
+            }
 
             document.getElementById('movTitle').textContent = m.item;
             document.getElementById('movIdEl').textContent  = `ID del movimiento: ${m.id}`;
@@ -360,7 +384,7 @@
                 </div>
                 <div class="details-item">
                     <span class="details-item-label">📋 Registrado el</span>
-                    <span class="details-item-value">${m.createdAt ? fmt(String(m.createdAt).slice(0,10)) : '-'}</span>
+                    <span class="details-item-value">${m.createdAt ? fmtTimestampArg(m.createdAt) : '-'}</span>
                 </div>
             `;
 

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura | Birraverde Studio</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="icon" type="image/png" href="/isotipo.png">
+    <style>
+        .invoice-page-wrap {
+            max-width: 840px;
+            margin: 6.5rem auto 4rem auto;
+            padding: 0 1.25rem;
+        }
+        .invoice-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+            background: rgba(14, 16, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 0.85rem 1.1rem;
+            backdrop-filter: blur(12px);
+        }
+        .toolbar-actions {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .toolbar-btn {
+            padding: 0.5rem 1rem !important;
+            font-size: 0.85rem !important;
+            border-radius: 8px !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        /* Real Printable Invoice Paper */
+        .invoice-sheet {
+            background: #ffffff;
+            color: #111827;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .inv-header {
+            background: #0a0c0e;
+            color: #ffffff;
+            padding: 2rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            border-bottom: 4px solid #00ff41;
+        }
+        .inv-brand img {
+            height: 34px;
+            margin-bottom: 0.65rem;
+            display: block;
+        }
+        .inv-brand-meta {
+            font-size: 0.82rem;
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+        .inv-doc-meta {
+            text-align: right;
+        }
+        .inv-doc-type {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            margin-bottom: 0.2rem;
+        }
+        .inv-doc-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #00ff41;
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+        }
+        .inv-doc-date {
+            font-size: 0.85rem;
+            color: #d1d5db;
+            margin-top: 0.35rem;
+        }
+
+        .inv-body {
+            padding: 2.25rem 2.5rem;
+        }
+        .inv-info-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.75rem;
+        }
+        .inv-section-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+        .inv-client-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+        .inv-detail-line {
+            font-size: 0.88rem;
+            color: #4b5563;
+            line-height: 1.55;
+        }
+        .inv-payment-box {
+            text-align: right;
+        }
+        .status-stamp {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 0.5rem;
+        }
+        .stamp-paid {
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+        .stamp-pending {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fcd34d;
+        }
+
+        .inv-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.75rem;
+        }
+        .inv-table thead th {
+            background: #f3f4f6;
+            color: #4b5563;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            padding: 0.75rem 0.9rem;
+            text-align: left;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        .inv-table tbody td {
+            padding: 0.85rem 0.9rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.92rem;
+            color: #1f2937;
+            vertical-align: top;
+        }
+        .inv-table .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .inv-table .center {
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .inv-summary-wrap {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1.75rem;
+        }
+        .inv-summary-box {
+            width: 100%;
+            max-width: 320px;
+        }
+        .inv-summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.45rem 0;
+            font-size: 0.92rem;
+            color: #4b5563;
+            font-variant-numeric: tabular-nums;
+        }
+        .inv-summary-row strong {
+            color: #111827;
+        }
+        .inv-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.65rem;
+            padding: 0.9rem 1rem;
+            background: #0a0c0e;
+            color: #ffffff;
+            border-radius: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+        .inv-summary-total span:first-child {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #d1d5db;
+        }
+        .inv-summary-total strong {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #00ff41;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .inv-notes {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-left: 3px solid #00cc33;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.75rem;
+            font-size: 0.88rem;
+            color: #374151;
+            line-height: 1.55;
+            white-space: pre-wrap;
+        }
+        .inv-footer {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            color: #9ca3af;
+        }
+
+        @media (max-width: 640px) {
+            .inv-header, .inv-body { padding: 1.5rem; }
+            .inv-info-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+            .inv-doc-meta, .inv-payment-box { text-align: left; }
+        }
+
+        @media print {
+            @page { size: A4; margin: 10mm; }
+            nav, .nav-overlay, .bg-gradient, .noise, .invoice-toolbar { display: none !important; }
+            body { background: #ffffff !important; color: #111827 !important; }
+            .invoice-page-wrap { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+            .invoice-sheet { box-shadow: none !important; border-radius: 0 !important; border: 1px solid #e5e7eb; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="noise"></div>
+
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">
+                <img src="/birraverde.png" alt="Birraverde">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/servicios/">Servicios</a></li>
+                <li><a href="/sello/">Sello</a></li>
+                <li><a href="/sala/">Reservar Sala</a></li>
+                <li><a href="/perfil/" style="color: var(--primary);">Dashboard</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <main class="invoice-page-wrap">
+        <div class="invoice-toolbar">
+            <a href="/perfil/?tab=accounting" class="btn btn-outline toolbar-btn">← Volver a Contabilidad</a>
+            <div class="toolbar-actions">
+                <button type="button" id="btnSendInvoiceEmail" class="btn btn-outline toolbar-btn" style="display: none;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Enviar al Cliente
+                </button>
+                <button type="button" onclick="window.print()" class="btn btn-primary toolbar-btn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    Descargar PDF / Imprimir
+                </button>
+            </div>
+        </div>
+
+        <div id="loader" style="text-align: center; padding: 4rem 1rem; color: var(--text-muted);">
+            Cargando factura...
+        </div>
+
+        <div id="errorBox" style="display: none; text-align: center; padding: 3rem 1.5rem; background: rgba(14,16,18,0.85); border: 1px solid rgba(255,68,68,0.3); border-radius: 14px; color: #ff6b6b;">
+            <p style="margin-bottom: 1rem;">No se pudo cargar la factura solicitada.</p>
+            <a href="/perfil/" class="btn btn-outline toolbar-btn">Volver al Dashboard</a>
+        </div>
+
+        <article id="invoiceSheet" class="invoice-sheet" style="display: none;">
+            <header class="inv-header">
+                <div class="inv-brand">
+                    <img src="/birraverde.png" alt="Birraverde Studio">
+                    <div class="inv-brand-meta">
+                        <strong>Birraverde Studio</strong><br>
+                        Buenos Aires, Argentina<br>
+                        admin@birraverde.com
+                    </div>
+                </div>
+                <div class="inv-doc-meta">
+                    <div class="inv-doc-type" id="invTypeLabel">FACTURA C</div>
+                    <div class="inv-doc-number" id="invNumberLabel">BV-0001</div>
+                    <div class="inv-doc-date">Emisión: <strong id="invDateLabel">--/--/----</strong></div>
+                </div>
+            </header>
+
+            <div class="inv-body">
+                <div class="inv-info-grid">
+                    <div>
+                        <div class="inv-section-label">Facturado a</div>
+                        <div class="inv-client-name" id="invClientName">-</div>
+                        <div class="inv-detail-line" id="invClientTax"></div>
+                        <div class="inv-detail-line" id="invClientEmail"></div>
+                        <div class="inv-detail-line" id="invClientPhone"></div>
+                    </div>
+                    <div class="inv-payment-box">
+                        <div class="inv-section-label">Información de Pago</div>
+                        <div class="inv-detail-line">Medio de pago: <strong id="invPayMethod">-</strong></div>
+                        <div class="inv-detail-line">Moneda: <strong id="invCurrency">ARS</strong></div>
+                        <div id="invStatusBadge"></div>
+                    </div>
+                </div>
+
+                <table class="inv-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 44px;" class="center">#</th>
+                            <th>Concepto / Servicio</th>
+                            <th style="width: 75px;" class="center">Cant.</th>
+                            <th style="width: 130px;" class="num">Precio Unit.</th>
+                            <th style="width: 140px;" class="num">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invItemsBody"></tbody>
+                </table>
+
+                <div class="inv-summary-wrap">
+                    <div class="inv-summary-box">
+                        <div class="inv-summary-row">
+                            <span>Subtotal</span>
+                            <strong id="invSubtotal">$0,00</strong>
+                        </div>
+                        <div class="inv-summary-row" id="invDiscountRow" style="display: none;">
+                            <span>Descuento</span>
+                            <strong id="invDiscount" style="color: #dc2626;">-$0,00</strong>
+                        </div>
+                        <div class="inv-summary-row" id="invTaxRow" style="display: none;">
+                            <span id="invTaxLabel">IVA (21%)</span>
+                            <strong id="invTaxAmount">$0,00</strong>
+                        </div>
+                        <div class="inv-summary-total">
+                            <span id="invTotalCaption">TOTAL PAGADO</span>
+                            <strong id="invTotal">$0,00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="inv-notes" id="invNotesBox" style="display: none;"></div>
+
+                <footer class="inv-footer">
+                    <span>Gracias por confiar en Birraverde Studio.</span>
+                    <span id="invFooterRef" style="font-family: 'JetBrains Mono', monospace;">REF: -</span>
+                </footer>
+            </div>
+        </article>
+    </main>
+
+    <script src="/alerts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const token = localStorage.getItem('birraverde_token');
+            if (!token) {
+                window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+                return;
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (!id) {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('errorBox').style.display = 'block';
+                return;
+            }
+
+            const formatDisplayDate = (dateStr) => {
+                if (!dateStr) return '-';
+                const p = String(dateStr).slice(0, 10).split('-');
+                return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : dateStr;
+            };
+
+            let currentInvoice = null;
+
+            try {
+                const res = await fetch(`/api/invoices/${id}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (res.status === 401) {
+                    window.location.href = '/login';
+                    return;
+                }
+                if (!res.ok) throw new Error('Not found');
+
+                currentInvoice = await res.json();
+                renderInvoice(currentInvoice);
+            } catch (e) {
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('errorBox').style.display = 'block';
+            }
+
+            function renderInvoice(inv) {
+                document.title = `${inv.invoiceType} ${inv.invoiceNumber} — ${inv.clientName} | Birraverde`;
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('invoiceSheet').style.display = 'block';
+
+                const sym = inv.currency === 'USD' ? 'US$' : '$';
+                const money = (v) => `${sym}${Number(v || 0).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+                document.getElementById('invTypeLabel').textContent = inv.invoiceType || 'Factura C';
+                document.getElementById('invNumberLabel').textContent = inv.invoiceNumber;
+                document.getElementById('invDateLabel').textContent = formatDisplayDate(inv.date);
+
+                document.getElementById('invClientName').textContent = inv.clientName;
+                document.getElementById('invClientTax').textContent = inv.clientTaxId ? `CUIT / DNI: ${inv.clientTaxId}` : '';
+                document.getElementById('invClientEmail').textContent = inv.clientEmail || '';
+                document.getElementById('invClientPhone').textContent = inv.clientPhone || '';
+
+                document.getElementById('invPayMethod').textContent = inv.paymentMethod || 'Transferencia Bancaria';
+                document.getElementById('invCurrency').textContent = inv.currency === 'USD' ? 'Dólares (USD)' : 'Pesos Argentinos (ARS)';
+
+                const isPaid = inv.paymentStatus === 'Pagado';
+                document.getElementById('invStatusBadge').innerHTML = `
+                    <span class="status-stamp ${isPaid ? 'stamp-paid' : 'stamp-pending'}">
+                        ${isPaid ? '✓ PAGADO' : '● PENDIENTE'}
+                    </span>
+                `;
+
+                const tbody = document.getElementById('invItemsBody');
+                tbody.innerHTML = (inv.items || []).map((it, idx) => `
+                    <tr>
+                        <td class="center" style="color: #9ca3af;">${idx + 1}</td>
+                        <td><strong>${it.description}</strong></td>
+                        <td class="center">${it.quantity}</td>
+                        <td class="num">${money(it.unitPrice)}</td>
+                        <td class="num"><strong>${money(it.subtotal)}</strong></td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('invSubtotal').textContent = money(inv.subtotal);
+
+                if (Number(inv.discount || 0) > 0) {
+                    document.getElementById('invDiscountRow').style.display = 'flex';
+                    document.getElementById('invDiscount').textContent = `-${money(inv.discount)}`;
+                }
+
+                if (Number(inv.taxRate || 0) > 0) {
+                    document.getElementById('invTaxRow').style.display = 'flex';
+                    document.getElementById('invTaxLabel').textContent = `IVA (${inv.taxRate}%)`;
+                    document.getElementById('invTaxAmount').textContent = money(inv.taxAmount);
+                }
+
+                document.getElementById('invTotalCaption').textContent = isPaid ? 'TOTAL PAGADO' : 'TOTAL A PAGAR';
+                document.getElementById('invTotal').textContent = money(inv.total);
+
+                if (inv.notes && inv.notes.trim()) {
+                    const nb = document.getElementById('invNotesBox');
+                    nb.style.display = 'block';
+                    nb.innerHTML = `<strong>Observaciones:</strong>\n${inv.notes}`;
+                }
+
+                document.getElementById('invFooterRef').textContent = `ID: ${inv.id}`;
+
+                const userCached = JSON.parse(localStorage.getItem('birraverde_user') || '{}');
+                const btnSend = document.getElementById('btnSendInvoiceEmail');
+                if ((userCached.role === 'admin' || userCached.role === 'contabilidad') && inv.clientEmail) {
+                    btnSend.style.display = 'inline-flex';
+                    btnSend.onclick = async () => {
+                        if (!(await confirm(`¿Enviar la factura ${inv.invoiceNumber} al correo ${inv.clientEmail}?`))) return;
+                        btnSend.disabled = true;
+                        try {
+                            const r = await fetch(`/api/invoices/${inv.id}/send-email`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'Authorization': `Bearer ${token}`
+                                },
+                                body: JSON.stringify({ email: inv.clientEmail })
+                            });
+                            const d = await r.json();
+                            if (r.ok) {
+                                alert('✅ ' + (d.message || 'Factura enviada por correo.'));
+                            } else {
+                                alert('❌ ' + (d.error || 'No se pudo enviar el correo.'));
+                            }
+                        } catch {
+                            alert('❌ Error de conexión.');
+                        } finally {
+                            btnSend.disabled = false;
+                        }
+                    };
+                }
+            }
+
+            const hb = document.getElementById('hamburger');
+            const nl = document.getElementById('navLinks');
+            const no = document.getElementById('navOverlay');
+            if (hb) {
+                hb.onclick = () => { hb.classList.toggle('active'); nl.classList.toggle('open'); no.classList.toggle('active'); };
+                no.onclick = () => { hb.classList.remove('active'); nl.classList.remove('open'); no.classList.remove('active'); };
+            }
+        });
+    </script>
+</body>
+</html>

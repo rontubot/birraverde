@@ -91,24 +91,32 @@
         document.addEventListener('DOMContentLoaded', () => {
             // Check if registered URL param exists to show toast alert
             const params = new URLSearchParams(window.location.search);
+            const rawRedirect = params.get('redirect') || '';
+            const safeRedirect = (rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')) ? rawRedirect : '/perfil/';
             if (params.get('registered') === 'true') {
                 alert('✅ Registro exitoso. Ahora puedes iniciar sesión.');
             }
 
-            // Si ya está logueado con sesión activa, redirigir al perfil
+            // Preserve redirect when going to register
+            const regLink = document.querySelector('a[href="/register"]');
+            if (regLink && rawRedirect) {
+                regLink.href = `/register?redirect=${encodeURIComponent(safeRedirect)}`;
+            }
+
+            // Si ya está logueado con sesión activa, redirigir
             const existingToken = localStorage.getItem('birraverde_token');
             if (existingToken) {
                 fetch('/api/auth/me', { headers: { 'Authorization': `Bearer ${existingToken}` } })
                     .then(res => {
                         if (res.ok) {
-                            window.location.href = '/perfil/';
+                            window.location.href = safeRedirect;
                         } else {
                             localStorage.removeItem('birraverde_token');
                             localStorage.removeItem('birraverde_user');
                         }
                     })
                     .catch(() => {
-                        window.location.href = '/perfil/';
+                        window.location.href = safeRedirect;
                     });
             }
 
@@ -137,7 +145,7 @@
                     if (response.ok) {
                         localStorage.setItem('birraverde_token', data.token);
                         localStorage.setItem('birraverde_user', JSON.stringify(data.user));
-                        window.location.href = '/perfil/';
+                        window.location.href = safeRedirect;
                     } else {
                         errorMessage.innerText = data.error || 'Error al iniciar sesión.';
                         errorMessage.style.display = 'block';

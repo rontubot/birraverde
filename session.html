@@ -257,31 +257,6 @@
                 return;
             }
 
-            // Configurar barra de navegación dinámica
-            const userStr = localStorage.getItem('birraverde_user');
-            if (userStr) {
-                try {
-                    const user = JSON.parse(userStr);
-                    if (user.role === 'admin' || user.role === 'worker') {
-                        const navLinksUl = document.getElementById('navLinks');
-                        if (navLinksUl && !document.getElementById('navInternalMeetingLink')) {
-                            const li = document.createElement('li');
-                            li.id = 'navInternalMeetingLink';
-                            li.innerHTML = '<a href="/reunion-interna/">Reunión Interna</a>';
-                            
-                            const profileLi = Array.from(navLinksUl.children).find(child => child.innerHTML.includes('/perfil/'));
-                            if (profileLi) {
-                                navLinksUl.insertBefore(li, profileLi);
-                            } else {
-                                navLinksUl.appendChild(li);
-                            }
-                        }
-                    }
-                } catch (e) {
-                    console.error(e);
-                }
-            }
-
             // Configurar botón de cerrar sesión
             const logoutBtn = document.getElementById('logoutBtn');
             if (logoutBtn) {

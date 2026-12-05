@@ -14,6 +14,115 @@
             cursor: not-allowed !important;
             box-shadow: none !important;
         }
+        .gate-wrapper {
+            max-width: 540px;
+            margin: 3rem auto;
+            background: rgba(14, 16, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2.25rem;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        .gate-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: rgba(0, 255, 65, 0.08);
+            border: 1px solid rgba(0, 255, 65, 0.25);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+        .gate-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .pill-pending {
+            background: rgba(245, 158, 11, 0.12);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .pill-rejected {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        .pill-info {
+            background: rgba(0, 255, 65, 0.08);
+            color: var(--primary);
+            border: 1px solid rgba(0, 255, 65, 0.25);
+        }
+        .today-indicator {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--primary);
+            background: rgba(0, 255, 65, 0.08);
+            border: 1px solid rgba(0, 255, 65, 0.2);
+            padding: 0.3rem 0.7rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .calendar-day.is-today:not(.selected) {
+            border-color: rgba(0, 255, 65, 0.55);
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .nav-notif-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .nav-notif-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 255, 65, 0.08);
+        }
+        .nav-notif-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #ff3b30;
+            color: #fff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(255, 59, 48, 0.5);
+        }
+        .booking-section {
+            padding: 1.75rem;
+            border-radius: 16px;
+            background: rgba(14, 16, 18, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
     </style>
 </head>
 <body>
@@ -25,12 +134,18 @@
             <a href="/" class="logo">
                 <img src="/birraverde.png" alt="Birraverde">
             </a>
-            <ul class="nav-links" id="navLinks">
+            <ul class="nav-links" id="navLinks" style="align-items: center;">
                 <li><a href="/">Inicio</a></li>
                 <li><a href="/servicios/">Servicios</a></li>
                 <li><a href="/sello/">Sello</a></li>
                 <li><a href="/sala/" style="color: var(--primary);">Reservar Sala</a></li>
-                <li><a href="/login" id="navAuthLink" class="btn btn-outline" style="padding: 0.5rem 1.5rem">Iniciar Sesión</a></li>
+                <li id="navNotifLi" style="display: none;">
+                    <a href="/perfil/?tab=notifications" class="nav-notif-btn" title="Notificaciones" aria-label="Notificaciones">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                        <span id="navNotifBadge" class="nav-notif-badge">0</span>
+                    </a>
+                </li>
+                <li><a href="/login" id="navAuthLink" class="btn btn-outline" style="padding: 0.45rem 1.25rem; font-size: 0.9rem;">Iniciar Sesión</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menú">
                 <span></span><span></span><span></span>
@@ -41,114 +156,343 @@
 
     <main class="section">
         <div class="container">
-            <div class="booking-layout-grid">
-                <div class="reveal">
-                    <div class="booking-section">
-                        <h3 style="margin-bottom: 2rem;">Disponibilidad de Sala</h3>
-                        <div id="calendar-header" class="calendar-header">
-                            <button id="prevMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes anterior">&lt;</button>
-                            <h4 id="currentMonthYear" class="calendar-month-year"></h4>
-                            <button id="nextMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes siguiente">&gt;</button>
-                        </div>
-                        <div id="calendar-days" class="calendar-days">
-                            <div>Dom</div><div>Lun</div><div>Mar</div><div>Mie</div><div>Jue</div><div>Vie</div><div>Sab</div>
-                        </div>
-                        <div id="calendar-grid" class="calendar-grid">
-                        </div>
+            <!-- Loading Gate -->
+            <div id="accessLoader" class="gate-wrapper">
+                <p style="color: var(--text-muted); margin: 0;">Verificando sesión y permisos de sala...</p>
+            </div>
 
-                        <div id="time-grid-container" class="time-grid-container" style="display: none;">
-                            <h4 id="selected-date-label" style="margin-bottom: 1.5rem; color: var(--primary);"></h4>
-                            <div id="time-slots" class="time-slots-grid">
-                            </div>
-                        </div>
-                    </div>
+            <!-- Login Required Gate -->
+            <div id="loginRequiredGate" class="gate-wrapper" style="display: none;">
+                <div class="gate-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                 </div>
-
-                <div class="reveal">
-                    <div class="booking-section">
-                        <h2 style="margin-bottom: 1rem;">Solicitud de Reserva</h2>
-                        <p style="color: var(--text-muted); margin-bottom: 3rem;">Completa los detalles para agendar tu sesión.</p>
-                        
-                        <form id="bookingForm">
-                            <input type="hidden" id="selectedDate" name="date">
-                            <input type="hidden" id="selectedTime" name="time">
-
-                            <div class="form-group">
-                                <label for="name">Nombre del Artista / Cliente</label>
-                                <input type="text" id="name" name="name" placeholder="Ej: Travis Scott" required>
-                            </div>
-
-                             <div class="form-group">
-                                 <label for="emailInput">Correo Electrónico</label>
-                                 <div id="emailChipsContainer" class="chips-input-container">
-                                     <!-- Chips will be inserted here dynamically -->
-                                     <input type="text" id="emailInput" placeholder="artista@ejemplo.com, otro@ejemplo.com" autocomplete="off">
-                                 </div>
-                                 <input type="hidden" id="email" name="email">
-                                 <small style="color: var(--text-muted); font-size: 0.8rem; display: block; margin-top: 0.5rem;">
-                                     Escribe un correo y presiona <strong>Enter</strong> o <strong>Coma (,)</strong> para agregarlo. Puedes agregar varios.
-                                 </small>
-                                 <div id="email-error-msg" style="color: #ff4444; font-size: 0.8rem; margin-top: 0.25rem; display: none;"></div>
-                             </div>
- 
-                             <div class="form-group">
-                                 <label for="phone">Teléfono / WhatsApp</label>
-                                 <input type="tel" id="phone" name="phone" placeholder="+54 9 ..." required>
-                             </div>
- 
-
- 
-                             <div class="form-group">
-                                 <label for="people">Número de Personas</label>
-                                 <input type="number" id="people" name="people" min="1" max="50" placeholder="Ej: 5" required>
-                             </div>
-
-                            <div class="form-group">
-                                <label for="duration">Duración (Horas)</label>
-                                <select id="duration" name="duration" required>
-                                    <option value="1">1 Hora</option>
-                                    <option value="2" selected>2 Horas</option>
-                                    <option value="3">3 Horas</option>
-                                    <option value="4">4 Horas</option>
-                                    <option value="8">Jornada Completa (8h)</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="notes">Mensaje (Opcional)</label>
-                                <textarea id="notes" name="notes" rows="3" placeholder="Equipos, iluminación, o cualquier detalle adicional..."></textarea>
-                            </div>
-
-                            <div id="error-message" style="color: #ff4444; font-size: 0.9rem; margin-bottom: 1rem; display: none;"></div>
-
-                            <div id="success-message" style="color: #00ff41; font-size: 0.9rem; margin-bottom: 1rem; display: none; background: rgba(0,255,65,0.08); padding: 1rem; border-radius: 12px; border: 1px solid rgba(0,255,65,0.2);">
-                                ✅ ¡Reserva registrada! Revisa tu correo (si tarda, es por el servidor).
-                            </div>
-
-                            <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;" disabled>
-                                <span id="btnText">Confirmar Reserva</span>
-                                <span id="btnLoading" style="display:none;">Enviando...</span>
-                            </button>
-                        </form>
-                    </div>
+                <span class="gate-status-pill pill-info">Acceso con Cuenta</span>
+                <h2 style="font-size: 1.65rem; margin-bottom: 0.75rem;">Inicia sesión para reservar</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.75rem; line-height: 1.6;">
+                    La reserva de sala es exclusiva para usuarios registrados con permiso de <strong>Creador de Salas</strong>. Inicia sesión o crea tu cuenta para continuar.
+                </p>
+                <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="/login?redirect=/sala/" class="btn btn-primary" style="padding: 0.75rem 1.75rem; font-size: 0.95rem;">Iniciar Sesión</a>
+                    <a href="/register?redirect=/sala/" class="btn btn-outline" style="padding: 0.75rem 1.75rem; font-size: 0.95rem;">Crear Cuenta</a>
                 </div>
             </div>
 
-            <div id="recentBookings" class="reveal" style="margin-top: 4rem; display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-                    <h3 style="margin: 0;">Tus Reservas Recientes</h3>
-                    <button id="clearLocalBookings" class="btn btn-outline" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">Borrar Historial Local</button>
+            <!-- Room Creator Permission Gate -->
+            <div id="permissionRequiredGate" class="gate-wrapper" style="display: none;">
+                <div class="gate-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
                 </div>
-                <div id="bookingsList" style="display: flex; flex-direction: column; gap: 1rem;">
+                <div id="permStatusBadgeWrap">
+                    <span class="gate-status-pill pill-info">Creador de Salas</span>
+                </div>
+                <h2 id="permGateTitle" style="font-size: 1.6rem; margin-bottom: 0.65rem;">Solicita permiso para reservar la sala</h2>
+                <p id="permGateDesc" style="color: var(--text-muted); font-size: 0.93rem; margin-bottom: 1.5rem; line-height: 1.6;">
+                    Tu cuenta aún no está habilitada como <strong>Usuario Creador de Salas</strong>. Envía una solicitud al administrador para poder reservar turnos en el estudio.
+                </p>
+
+                <div id="permRequestFormArea">
+                    <div class="form-group" style="text-align: left; margin-bottom: 1rem;">
+                        <label for="permRequestMsg" style="font-size: 0.82rem;">Banda, proyecto o motivo (opcional)</label>
+                        <input type="text" id="permRequestMsg" placeholder="Ej: Banda Los Pinos — ensayos semanales" maxlength="250" style="padding: 0.75rem 0.9rem; font-size: 0.9rem;">
+                    </div>
+                    <button type="button" id="btnRequestRoomPerm" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.8rem 1.5rem; font-size: 0.95rem;">
+                        Solicitar permisos para reservar la sala
+                    </button>
+                </div>
+
+                <div id="permPendingArea" style="display: none;">
+                    <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 12px; padding: 1rem 1.25rem; color: #fcd34d; font-size: 0.9rem; margin-bottom: 1.25rem;">
+                        Tu solicitud ya fue enviada y está pendiente de aprobación por el administrador. Recibirás una notificación apenas sea revisada.
+                    </div>
+                    <a href="/perfil/" class="btn btn-outline" style="padding: 0.65rem 1.5rem; font-size: 0.9rem;">Volver a mi Dashboard</a>
+                </div>
+            </div>
+
+            <!-- Booking Workspace (Only for authenticated users with canBookRoom) -->
+            <div id="bookingApp" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.75rem;">
+                    <div>
+                        <span class="gate-status-pill pill-info" style="margin-bottom: 0.35rem;">Creador de Salas Activo</span>
+                        <h1 style="font-size: 1.9rem; margin: 0;">Reserva de Sala</h1>
+                    </div>
+                    <div class="today-indicator" id="studioDateClock">Buenos Aires • --/--/----</div>
+                </div>
+
+                <div class="booking-layout-grid">
+                    <div>
+                        <div class="booking-section">
+                            <h3 style="margin-bottom: 1.25rem; font-size: 1.15rem;">Disponibilidad de Sala</h3>
+                            <div id="calendar-header" class="calendar-header">
+                                <button id="prevMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes anterior">&lt;</button>
+                                <h4 id="currentMonthYear" class="calendar-month-year"></h4>
+                                <button id="nextMonth" class="btn btn-outline cal-nav-btn" aria-label="Mes siguiente">&gt;</button>
+                            </div>
+                            <div id="calendar-days" class="calendar-days">
+                                <div>Dom</div><div>Lun</div><div>Mar</div><div>Mie</div><div>Jue</div><div>Vie</div><div>Sab</div>
+                            </div>
+                            <div id="calendar-grid" class="calendar-grid"></div>
+
+                            <div id="time-grid-container" class="time-grid-container" style="display: none; margin-top: 1.5rem;">
+                                <h4 id="selected-date-label" style="margin-bottom: 1rem; color: var(--primary); font-size: 0.95rem;"></h4>
+                                <div id="time-slots" class="time-slots-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="booking-section">
+                            <h2 style="margin-bottom: 0.35rem; font-size: 1.35rem;">Solicitud de Reserva</h2>
+                            <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.88rem;">Fecha seleccionada automáticamente — elige un horario y completa los datos.</p>
+
+                            <form id="bookingForm">
+                                <input type="hidden" id="selectedDate" name="date">
+                                <input type="hidden" id="selectedTime" name="time">
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.65rem 0.85rem;">
+                                        <span style="display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">Fecha elegida</span>
+                                        <strong id="summarySelectedDate" style="font-size: 0.95rem; color: #fff; font-family: 'JetBrains Mono', monospace;">--/--/----</strong>
+                                    </div>
+                                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 0.65rem 0.85rem;">
+                                        <span style="display: block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">Horario elegido</span>
+                                        <strong id="summarySelectedTime" style="font-size: 0.95rem; color: var(--primary); font-family: 'JetBrains Mono', monospace;">Seleccionar</strong>
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 1rem;">
+                                    <label for="name">Nombre del Artista / Cliente</label>
+                                    <input type="text" id="name" name="name" placeholder="Ej: Nombre de artista o banda" required style="padding: 0.75rem 0.9rem;">
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 1rem;">
+                                    <label for="emailInput">Correo Electrónico</label>
+                                    <div id="emailChipsContainer" class="chips-input-container" style="min-height: 2.9rem; padding: 0.35rem 0.5rem;">
+                                        <input type="text" id="emailInput" placeholder="artista@ejemplo.com" autocomplete="off">
+                                    </div>
+                                    <input type="hidden" id="email" name="email">
+                                    <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 0.35rem;">
+                                        Presiona <strong>Enter</strong> o <strong>Coma (,)</strong> para agregar varios correos.
+                                    </small>
+                                    <div id="email-error-msg" style="color: #ff4444; font-size: 0.8rem; margin-top: 0.25rem; display: none;"></div>
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="phone">Teléfono / WhatsApp</label>
+                                        <input type="tel" id="phone" name="phone" placeholder="+54 9 ..." required style="padding: 0.75rem 0.9rem;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="people">Personas</label>
+                                        <input type="number" id="people" name="people" min="1" max="50" value="2" required style="padding: 0.75rem 0.9rem;">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 1rem;">
+                                    <label for="duration">Duración (Horas)</label>
+                                    <select id="duration" name="duration" required style="padding: 0.75rem 0.9rem;">
+                                        <option value="1">1 Hora</option>
+                                        <option value="2" selected>2 Horas</option>
+                                        <option value="3">3 Horas</option>
+                                        <option value="4">4 Horas</option>
+                                        <option value="8">Jornada Completa (8h)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group" style="margin-bottom: 1rem;">
+                                    <label for="notes">Mensaje (Opcional)</label>
+                                    <textarea id="notes" name="notes" rows="2" placeholder="Equipos, iluminación o detalles adicionales..." style="padding: 0.75rem 0.9rem;"></textarea>
+                                </div>
+
+                                <div id="error-message" style="color: #ff4444; font-size: 0.88rem; margin-bottom: 0.75rem; display: none;"></div>
+
+                                <div id="success-message" style="color: #00ff41; font-size: 0.88rem; margin-bottom: 0.75rem; display: none; background: rgba(0,255,65,0.08); padding: 0.85rem; border-radius: 10px; border: 1px solid rgba(0,255,65,0.2);">
+                                    ✅ ¡Reserva registrada! Puedes verla en tu Dashboard.
+                                </div>
+
+                                <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.85rem;" disabled>
+                                    <span id="btnText">Confirmar Reserva</span>
+                                    <span id="btnLoading" style="display:none;">Enviando...</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
     <script src="/alerts.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
+            const STUDIO_TZ = 'America/Argentina/Buenos_Aires';
+            const getArgentinaParts = (date = new Date()) => {
+                try {
+                    const fmt = new Intl.DateTimeFormat('en-CA', {
+                        timeZone: STUDIO_TZ,
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: false
+                    });
+                    const parts = {};
+                    fmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
+                    return {
+                        year: parseInt(parts.year, 10),
+                        month: parseInt(parts.month, 10), // 1-12
+                        day: parseInt(parts.day, 10),
+                        hour: parseInt(parts.hour, 10),
+                        minute: parseInt(parts.minute, 10),
+                        isoDate: `${parts.year}-${parts.month}-${parts.day}`,
+                        timeStr: `${parts.hour}:${parts.minute}`
+                    };
+                } catch {
+                    const y = date.getFullYear();
+                    const m = date.getMonth() + 1;
+                    const d = date.getDate();
+                    return {
+                        year: y,
+                        month: m,
+                        day: d,
+                        hour: date.getHours(),
+                        minute: date.getMinutes(),
+                        isoDate: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
+                        timeStr: `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+                    };
+                }
+            };
+
+            const formatDisplayDate = (iso) => {
+                if (!iso) return '--/--/----';
+                const [y, m, d] = iso.split('-');
+                return `${d}/${m}/${y}`;
+            };
+
+            const token = localStorage.getItem('birraverde_token');
+            const authLink = document.getElementById('navAuthLink');
+            const navNotifLi = document.getElementById('navNotifLi');
+            const navNotifBadge = document.getElementById('navNotifBadge');
+
+            const accessLoader = document.getElementById('accessLoader');
+            const loginRequiredGate = document.getElementById('loginRequiredGate');
+            const permissionRequiredGate = document.getElementById('permissionRequiredGate');
+            const bookingApp = document.getElementById('bookingApp');
+
+            if (!token) {
+                accessLoader.style.display = 'none';
+                loginRequiredGate.style.display = 'block';
+                return;
+            }
+
+            let currentUser = null;
+            try {
+                const meRes = await fetch('/api/auth/me', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!meRes.ok) {
+                    localStorage.removeItem('birraverde_token');
+                    localStorage.removeItem('birraverde_user');
+                    accessLoader.style.display = 'none';
+                    loginRequiredGate.style.display = 'block';
+                    return;
+                }
+                const meData = await meRes.json();
+                currentUser = meData.user;
+                if (meData.token) localStorage.setItem('birraverde_token', meData.token);
+                localStorage.setItem('birraverde_user', JSON.stringify(currentUser));
+
+                if (authLink) {
+                    authLink.innerText = 'Dashboard';
+                    authLink.href = '/perfil/';
+                }
+                if (navNotifLi) {
+                    navNotifLi.style.display = 'block';
+                    if (currentUser.unreadNotifications > 0 && navNotifBadge) {
+                        navNotifBadge.textContent = currentUser.unreadNotifications > 99 ? '99+' : currentUser.unreadNotifications;
+                        navNotifBadge.style.display = 'inline-flex';
+                    }
+                }
+            } catch (e) {
+                accessLoader.style.display = 'none';
+                loginRequiredGate.style.display = 'block';
+                return;
+            }
+
+            accessLoader.style.display = 'none';
+
+            // Check Creador de Salas permission
+            if (!currentUser.canBookRoom) {
+                permissionRequiredGate.style.display = 'block';
+
+                const updatePermissionUI = (status) => {
+                    const badgeWrap = document.getElementById('permStatusBadgeWrap');
+                    const formArea = document.getElementById('permRequestFormArea');
+                    const pendingArea = document.getElementById('permPendingArea');
+                    const titleEl = document.getElementById('permGateTitle');
+                    const descEl = document.getElementById('permGateDesc');
+
+                    if (status === 'pending') {
+                        badgeWrap.innerHTML = '<span class="gate-status-pill pill-pending">● Solicitud Pendiente</span>';
+                        titleEl.textContent = 'Solicitud en Revisión';
+                        descEl.textContent = 'Ya solicitaste permisos para reservar la sala. En cuanto el administrador la apruebe, podrás acceder al calendario.';
+                        formArea.style.display = 'none';
+                        pendingArea.style.display = 'block';
+                    } else if (status === 'rejected') {
+                        badgeWrap.innerHTML = '<span class="gate-status-pill pill-rejected">Solicitud Rechazada</span>';
+                        titleEl.textContent = 'Solicitar nuevamente permiso de sala';
+                        descEl.textContent = 'Tu solicitud anterior no fue aprobada. Puedes enviar una nueva solicitud al administrador.';
+                        formArea.style.display = 'block';
+                        pendingArea.style.display = 'none';
+                    }
+                };
+
+                updatePermissionUI(currentUser.roomRequestStatus);
+
+                const btnReq = document.getElementById('btnRequestRoomPerm');
+                btnReq.onclick = async () => {
+                    btnReq.disabled = true;
+                    btnReq.textContent = 'Enviando solicitud...';
+                    try {
+                        const message = document.getElementById('permRequestMsg').value.trim();
+                        const res = await fetch('/api/room-requests', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${localStorage.getItem('birraverde_token')}`
+                            },
+                            body: JSON.stringify({ message })
+                        });
+                        const data = await res.json();
+                        if (res.ok) {
+                            alert('✅ ' + (data.message || 'Solicitud enviada con éxito.'));
+                            updatePermissionUI('pending');
+                        } else {
+                            alert('❌ ' + (data.error || 'No se pudo enviar la solicitud.'));
+                            btnReq.disabled = false;
+                            btnReq.textContent = 'Solicitar permisos para reservar la sala';
+                        }
+                    } catch (err) {
+                        alert('❌ Error de conexión con el servidor.');
+                        btnReq.disabled = false;
+                        btnReq.textContent = 'Solicitar permisos para reservar la sala';
+                    }
+                };
+                return;
+            }
+
+            // User is authenticated AND has room booking permission!
+            bookingApp.style.display = 'block';
+
+            const argNow = getArgentinaParts();
+            const updateStudioClock = () => {
+                const nowP = getArgentinaParts();
+                const el = document.getElementById('studioDateClock');
+                if (el) el.textContent = `Buenos Aires • ${formatDisplayDate(nowP.isoDate)} ${nowP.timeStr}`;
+            };
+            updateStudioClock();
+            setInterval(updateStudioClock, 30000);
+
             const calendarGrid = document.getElementById('calendar-grid');
             const monthYearLabel = document.getElementById('currentMonthYear');
             const timeGridContainer = document.getElementById('time-grid-container');
@@ -158,68 +502,52 @@
             const submitBtn = document.getElementById('submitBtn');
             const errorMessage = document.getElementById('error-message');
 
-            let currentDate = new Date();
-            let selectedDay = null;
+            let viewYear = argNow.year;
+            let viewMonth = argNow.month - 1; // 0-11
+            let selectedDateIso = argNow.isoDate; // Auto-select today!
             let serverBookings = [];
 
-            // Lógica para múltiples correos electrónicos (Chips)
+            // Emails chips
             const emailInput = document.getElementById('emailInput');
             const emailChipsContainer = document.getElementById('emailChipsContainer');
             const hiddenEmailInput = document.getElementById('email');
             const emailErrorMsg = document.getElementById('email-error-msg');
             let emails = [];
 
-
             const renderChips = () => {
-                // Eliminar chips existentes
                 emailChipsContainer.querySelectorAll('.email-chip').forEach(chip => chip.remove());
-                
-                // Renderizar los chips antes del input de texto
                 emails.forEach((email, index) => {
                     const chip = document.createElement('div');
                     chip.className = 'email-chip';
-                    chip.innerHTML = `
-                        <span>${email}</span>
-                        <button type="button" class="remove-chip-btn" data-index="${index}">&times;</button>
-                    `;
+                    chip.innerHTML = `<span>${email}</span><button type="button" class="remove-chip-btn" data-index="${index}">&times;</button>`;
                     emailChipsContainer.insertBefore(chip, emailInput);
                 });
-
                 hiddenEmailInput.value = emails.join(', ');
             };
 
-            // Autofill client info if logged in
-            const userStr = localStorage.getItem('birraverde_user');
-            if (userStr) {
-                try {
-                    const u = JSON.parse(userStr);
-                    if (u.name) document.getElementById('name').value = u.name;
-                    if (u.email) {
-                        emails.push(u.email);
-                        renderChips(); // Mostrar el chip del correo desde el inicio
-                    }
-                } catch (e) {
-                    console.error('Error autofilling user data:', e);
+            const prefillUser = () => {
+                if (currentUser.name) document.getElementById('name').value = currentUser.name;
+                if (currentUser.email && !emails.includes(currentUser.email.toLowerCase())) {
+                    emails = [currentUser.email.toLowerCase()];
+                    renderChips();
                 }
-            }
+            };
+            prefillUser();
 
             const addEmail = (val) => {
                 const trimmed = val.trim().toLowerCase();
                 if (!trimmed) return;
-                
                 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                 if (!emailRegex.test(trimmed)) {
                     emailErrorMsg.innerText = `"${trimmed}" no es un correo válido.`;
                     emailErrorMsg.style.display = 'block';
                     return;
                 }
-                
                 if (emails.includes(trimmed)) {
                     emailErrorMsg.innerText = `"${trimmed}" ya ha sido agregado.`;
                     emailErrorMsg.style.display = 'block';
                     return;
                 }
-
                 emails.push(trimmed);
                 renderChips();
                 emailInput.value = '';
@@ -228,8 +556,7 @@
 
             emailChipsContainer.addEventListener('click', (e) => {
                 if (e.target.classList.contains('remove-chip-btn')) {
-                    const index = parseInt(e.target.getAttribute('data-index'));
-                    emails.splice(index, 1);
+                    emails.splice(parseInt(e.target.getAttribute('data-index'), 10), 1);
                     renderChips();
                     emailInput.focus();
                 } else {
@@ -246,31 +573,18 @@
                     renderChips();
                 }
             });
-
             emailInput.addEventListener('blur', () => {
-                if (emailInput.value) {
-                    addEmail(emailInput.value);
-                }
+                if (emailInput.value) addEmail(emailInput.value);
                 emailChipsContainer.classList.remove('focused');
             });
-
-            emailInput.addEventListener('focus', () => {
-                emailChipsContainer.classList.add('focused');
-            });
-
+            emailInput.addEventListener('focus', () => emailChipsContainer.classList.add('focused'));
             emailInput.addEventListener('paste', (e) => {
                 e.preventDefault();
                 const pasteData = (e.clipboardData || window.clipboardData).getData('text');
-                const potentialEmails = pasteData.split(/[,;\s]+/);
-                potentialEmails.forEach(email => {
-                    if (email.trim()) {
-                        addEmail(email);
-                    }
-                });
+                pasteData.split(/[,;\s]+/).forEach(em => { if (em.trim()) addEmail(em); });
             });
 
             const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-
             const timeToMinutes = (t) => {
                 const [h, m] = t.split(':').map(Number);
                 return h * 60 + m;
@@ -281,29 +595,19 @@
                     const response = await fetch('/api/bookings');
                     if (response.ok) {
                         serverBookings = await response.json();
-                        if (selectedDay) {
-                            const y = currentDate.getFullYear();
-                            const m = currentDate.getMonth();
-                            const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(selectedDay).padStart(2, '0')}`;
-                            renderTimeSlots(ds);
-                        }
+                        if (selectedDateIso) renderTimeSlots(selectedDateIso);
                     }
                 } catch (e) { console.error(e); }
             };
 
             const renderCalendar = () => {
                 calendarGrid.innerHTML = '';
-                const y = currentDate.getFullYear();
-                const m = currentDate.getMonth();
-                monthYearLabel.innerText = `${months[m]} ${y}`;
-                const firstDay = new Date(y, m, 1).getDay();
-                const daysInMonth = new Date(y, m + 1, 0).getDate();
-                
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
+                const todayIso = getArgentinaParts().isoDate;
+                monthYearLabel.innerText = `${months[viewMonth]} ${viewYear}`;
+                const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+                const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
 
                 const fragment = document.createDocumentFragment();
-
                 for (let i = 0; i < firstDay; i++) {
                     const emptyCell = document.createElement('div');
                     emptyCell.className = 'calendar-day-empty';
@@ -314,64 +618,69 @@
                     const dEl = document.createElement('div');
                     dEl.className = 'calendar-day';
                     dEl.innerText = i;
-                    
-                    const thisDate = new Date(y, m, i);
-                    thisDate.setHours(0, 0, 0, 0);
-                    const isPast = thisDate < today;
+                    const ds = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                    const isPast = ds < todayIso;
+
+                    if (ds === todayIso) dEl.classList.add('is-today');
 
                     if (isPast) {
                         dEl.classList.add('disabled');
                     } else {
-                        const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
-                        dEl.onclick = () => selectDate(i, ds);
+                        dEl.onclick = () => selectDate(ds);
                     }
 
-                    if (selectedDay === i) {
+                    if (selectedDateIso === ds) {
                         dEl.classList.add('selected');
                     }
-
                     fragment.appendChild(dEl);
                 }
-
                 calendarGrid.appendChild(fragment);
             };
 
-            const selectDate = (day, ds) => {
-                selectedDay = day;
+            const selectDate = (ds) => {
+                selectedDateIso = ds;
                 document.getElementById('selectedDate').value = ds;
+                document.getElementById('selectedTime').value = '';
+                document.getElementById('summarySelectedDate').textContent = formatDisplayDate(ds);
+                document.getElementById('summarySelectedTime').textContent = 'Seleccionar';
+                submitBtn.disabled = true;
+
+                const [, mStr, dStr] = ds.split('-');
                 renderCalendar();
                 timeGridContainer.style.display = 'block';
-                dateLabel.innerText = `Horarios para el ${day} de ${months[currentDate.getMonth()]}`;
+                dateLabel.innerText = `Horarios disponibles — ${parseInt(dStr, 10)} de ${months[parseInt(mStr, 10) - 1]}`;
                 renderTimeSlots(ds);
             };
 
             const renderTimeSlots = (ds) => {
                 timeSlotsGrid.innerHTML = '';
-                const all = serverBookings;
+                const nowP = getArgentinaParts();
+                const isToday = ds === nowP.isoDate;
                 const fragment = document.createDocumentFragment();
-                
+
                 for (let h = 8; h <= 20; h++) {
                     const t = `${String(h).padStart(2, '0')}:00`;
                     const currentMins = timeToMinutes(t);
-                    
-                    // Check if this specific hour falls into ANY existing booking's range
-                    const isOccupied = all.some(b => {
+                    const isPastHour = isToday && h <= nowP.hour;
+
+                    const isOccupied = serverBookings.some(b => {
                         if (b.date !== ds) return false;
                         const start = timeToMinutes(b.time);
                         const end = start + (Number(b.duration) * 60);
                         return currentMins >= start && currentMins < end;
                     });
-                    
+
                     const slot = document.createElement('div');
                     slot.innerText = t;
-                    if (!isOccupied) {
+
+                    if (!isOccupied && !isPastHour) {
                         slot.className = 'time-slot time-slot-available';
                         slot.onclick = () => selectTime(t, slot);
                     } else {
                         slot.className = 'time-slot time-slot-occupied';
                         const l = document.createElement('span');
-                        l.innerText = ' (Ocupado)';
-                        l.style.fontSize = '0.65rem';
+                        l.innerText = isOccupied ? '(Ocupado)' : '(Pasado)';
+                        l.style.fontSize = '0.62rem';
                         l.style.display = 'block';
                         slot.appendChild(l);
                     }
@@ -380,7 +689,7 @@
                 timeSlotsGrid.appendChild(fragment);
             };
 
-            window.selectTime = (t, el) => {
+            const selectTime = (t, el) => {
                 document.querySelectorAll('.time-slot-available').forEach(e => {
                     e.classList.remove('selected');
                     e.style.background = '';
@@ -390,26 +699,34 @@
                 el.style.background = 'var(--primary)';
                 el.style.color = '#000';
                 document.getElementById('selectedTime').value = t;
+                document.getElementById('summarySelectedTime').textContent = t;
                 submitBtn.disabled = false;
                 errorMessage.style.display = 'none';
             };
 
-            document.getElementById('prevMonth').onclick = () => { currentDate.setMonth(currentDate.getMonth() - 1); selectedDay = null; renderCalendar(); };
-            document.getElementById('nextMonth').onclick = () => { currentDate.setMonth(currentDate.getMonth() + 1); selectedDay = null; renderCalendar(); };
+            document.getElementById('prevMonth').onclick = () => {
+                viewMonth -= 1;
+                if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+                renderCalendar();
+            };
+            document.getElementById('nextMonth').onclick = () => {
+                viewMonth += 1;
+                if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+                renderCalendar();
+            };
 
             form.onsubmit = async (e) => {
                 e.preventDefault();
-                
-                // Asegurarse de agregar cualquier email en el input antes de enviar
-                if (emailInput.value) {
-                    addEmail(emailInput.value);
-                }
-
-                // Validar que haya al menos un email
+                if (emailInput.value) addEmail(emailInput.value);
                 if (emails.length === 0) {
                     emailErrorMsg.innerText = '⚠️ Debes agregar al menos un correo electrónico.';
                     emailErrorMsg.style.display = 'block';
                     emailInput.focus();
+                    return;
+                }
+                if (!document.getElementById('selectedDate').value || !document.getElementById('selectedTime').value) {
+                    errorMessage.innerText = '⚠️ Selecciona una fecha y un horario.';
+                    errorMessage.style.display = 'block';
                     return;
                 }
 
@@ -418,97 +735,42 @@
                 const bt = document.getElementById('btnText');
                 const bl = document.getElementById('btnLoading');
                 const sm = document.getElementById('success-message');
+
                 submitBtn.disabled = true; bt.style.display = 'none'; bl.style.display = 'inline';
                 errorMessage.style.display = 'none'; sm.style.display = 'none';
 
                 try {
-                    const headers = { 'Content-Type': 'application/json' };
-                    const token = localStorage.getItem('birraverde_token');
-                    if (token) {
-                        headers['Authorization'] = `Bearer ${token}`;
-                    }
-                    const res = await fetch('/api/booking', { method: 'POST', headers, body: JSON.stringify(b) });
+                    const res = await fetch('/api/booking', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${localStorage.getItem('birraverde_token')}`
+                        },
+                        body: JSON.stringify(b)
+                    });
                     const resJ = await res.json();
                     if (res.ok) {
-                        const local = JSON.parse(localStorage.getItem('birraverde_bookings') || '[]');
-                        local.unshift(b);
-                        localStorage.setItem('birraverde_bookings', JSON.stringify(local));
                         sm.style.display = 'block';
                         form.reset();
-                        emails = [];
-                        renderChips();
-                        loadRecent(); selectedDay = null; renderCalendar(); timeGridContainer.style.display = 'none';
+                        prefillUser();
+                        selectDate(getArgentinaParts().isoDate);
                         fetchServerBookings();
                     } else {
-                        errorMessage.innerText = `⚠️ ${resJ.error || 'Error'}`;
+                        errorMessage.innerText = `⚠️ ${resJ.error || 'Error al registrar la reserva.'}`;
                         errorMessage.style.display = 'block';
                     }
                 } catch (err) {
                     errorMessage.innerText = '⚠️ Error de conexión.';
                     errorMessage.style.display = 'block';
                 } finally {
-                    bt.style.display = 'inline'; bl.style.display = 'none'; submitBtn.disabled = false;
+                    bt.style.display = 'inline'; bl.style.display = 'none';
+                    if (document.getElementById('selectedTime').value) submitBtn.disabled = false;
                 }
             };
 
-            const loadRecent = () => {
-                const local = JSON.parse(localStorage.getItem('birraverde_bookings') || '[]');
-                if (local.length > 0) {
-                    document.getElementById('recentBookings').style.display = 'block';
-                    document.getElementById('bookingsList').innerHTML = local.map(b => `
-                        <div style="background: var(--bg-card); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 16px; display: flex; justify-content: space-between; align-items: center;">
-                            <div><strong style="color: var(--primary); font-size: 1.1rem;">${b.name}</strong><p style="color: var(--text-muted); font-size: 0.9rem;">${b.duration} hora(s)</p></div>
-                            <div style="text-align: right;"><span style="display: block; font-weight: 600;">${b.date}</span><span style="color: var(--primary);">${b.time}</span></div>
-                        </div>`).join('');
-                }
-            };
-
-            renderCalendar(); loadRecent(); fetchServerBookings();
-            if (typeof gsap !== 'undefined') { gsap.to('.reveal', { opacity: 1, y: 0, duration: 1, stagger: 0.2, ease: 'power3.out' }); }
-
-            const clearBtn = document.getElementById('clearLocalBookings');
-            if (clearBtn) {
-                clearBtn.onclick = async () => {
-                    if (await confirm('¿Estás seguro de que deseas borrar tu historial de reservas locales? Esto liberará los horarios en tu navegador.')) {
-                        localStorage.removeItem('birraverde_bookings');
-                        location.reload();
-                    }
-                };
-            }
-
-            // Auth nav link check
-            const authLink = document.getElementById('navAuthLink');
-            if (authLink) {
-                if (localStorage.getItem('birraverde_token')) {
-                    authLink.innerText = 'Dashboard';
-                    authLink.href = '/perfil/';
-                } else {
-                    authLink.innerText = 'Iniciar Sesión';
-                    authLink.href = '/login';
-                }
-            }
-
-            // Check role for Reunión Interna nav link
-            if (userStr) {
-                try {
-                    const user = JSON.parse(userStr);
-                    if (user.role === 'admin' || user.role === 'worker') {
-                        const navLinksUl = document.getElementById('navLinks');
-                        if (navLinksUl && !document.getElementById('navInternalMeetingLink')) {
-                            const li = document.createElement('li');
-                            li.id = 'navInternalMeetingLink';
-                            li.innerHTML = '<a href="/reunion-interna/">Reunión Interna</a>';
-                            
-                            const authLink = document.getElementById('navAuthLink');
-                            if (authLink && authLink.parentElement && authLink.parentElement.parentElement === navLinksUl) {
-                                navLinksUl.insertBefore(li, authLink.parentElement);
-                            } else {
-                                navLinksUl.appendChild(li);
-                            }
-                        }
-                    }
-                } catch(e) {}
-            }
+            // Initialize with today's Argentina date automatically selected!
+            selectDate(selectedDateIso);
+            fetchServerBookings();
         });
 
         const hb = document.getElementById('hamburger');
