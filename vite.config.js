@@ -17,6 +17,7 @@ export default defineConfig({
         session: resolve(__dirname, 'session.html'),
         movimiento: resolve(__dirname, 'movimiento/index.html'),
         factura: resolve(__dirname, 'factura/index.html'),
+        portafolio: resolve(__dirname, 'portafolio/index.html'),
       },
     },
   },

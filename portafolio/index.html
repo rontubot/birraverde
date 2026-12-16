@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Birraverde Studio</title>
+    <meta name="description" content="Portafolio comercial oficial de Birraverde Studio. Producción audiovisual, marketing digital, gestión integral 360° y desarrollo web.">
+    <link rel="stylesheet" href="/src/style.css">
+    <link rel="icon" type="image/png" href="/isotipo.png">
+    <style>
+        .tech-grid-bg {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 42px 42px;
+            pointer-events: none;
+            z-index: -1;
+            mask-image: radial-gradient(circle at 50% 25%, rgba(0, 0, 0, 0.85), transparent 82%);
+        }
+
+        /* Floating Slide Nav Dots */
+        .port-dots {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 60;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(10, 12, 16, 0.65);
+            backdrop-filter: blur(10px);
+            padding: 10px 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .port-dots a {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(0, 255, 65, 0.45);
+            transition: all 0.2s ease;
+            display: block;
+        }
+        .port-dots a:hover, .port-dots a.active {
+            background: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+            transform: scale(1.25);
+        }
+
+        /* Hero / Portada */
+        .port-hero {
+            position: relative;
+            min-height: 92vh;
+            padding: 8.5rem 0 4.5rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        #hero-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .port-hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 920px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .port-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 255, 65, 0.35);
+            background: rgba(0, 255, 65, 0.08);
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 1.4rem;
+        }
+        .port-hero-logo {
+            height: 54px;
+            width: auto;
+            margin-bottom: 1.4rem;
+            filter: drop-shadow(0 0 24px rgba(0, 255, 65, 0.22));
+        }
+        .port-hero h1 {
+            font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.15rem;
+            color: #ffffff;
+        }
+        .port-hero h1 span {
+            color: var(--primary);
+        }
+        .port-hero-sub {
+            font-size: clamp(1rem, 1.4vw, 1.18rem);
+            color: var(--text-muted);
+            max-width: 680px;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        .port-hero-actions {
+            display: flex;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .port-hero-meta {
+            margin-top: 3rem;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            justify-content: center;
+            align-items: center;
+        }
+        .port-hero-meta .sep { color: var(--primary); }
+
+        /* Case Study Sections */
+        .port-section {
+            padding: 4.25rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .port-frame {
+            background: var(--bg-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+        }
+        .port-frame-inner {
+            padding: 2.25rem;
+        }
+        .port-split {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 2.25rem;
+            align-items: center;
+        }
+        .port-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .port-h2 {
+            font-size: clamp(1.7rem, 3.1vw, 2.65rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.9rem;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+        .port-h2 span { color: var(--primary); }
+        .port-lead {
+            font-size: 0.98rem;
+            color: #c9d1d9;
+            line-height: 1.6;
+            margin-bottom: 1.35rem;
+        }
+        .case-points {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+        .case-point {
+            background: rgba(255, 255, 255, 0.022);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-left: 2.5px solid var(--primary);
+            border-radius: 9px;
+            padding: 0.72rem 0.95rem;
+            font-size: 0.88rem;
+            color: #d1d5db;
+            line-height: 1.5;
+        }
+        .case-point strong {
+            color: var(--primary);
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-right: 0.4rem;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            align-items: center;
+        }
+        .btn-sm-port {
+            padding: 0.65rem 1.25rem !important;
+            font-size: 0.86rem !important;
+            border-radius: 10px !important;
+        }
+
+        /* Media Showcase Cards (Thumbnails + Click-to-Play) */
+        .media-card {
+            position: relative;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(145deg, #0d1216 0%, #07090b 100%);
+            cursor: pointer;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            group: media;
+        }
+        .media-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 255, 65, 0.55);
+            box-shadow: 0 14px 36px rgba(0, 255, 65, 0.12);
+        }
+        .media-card-vertical {
+            aspect-ratio: 9 / 14;
+            max-height: 460px;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 310px;
+        }
+        .media-card-landscape {
+            aspect-ratio: 16 / 10;
+            width: 100%;
+        }
+        .media-card-square {
+            aspect-ratio: 4 / 3;
+            width: 100%;
+        }
+        .media-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.25s ease;
+        }
+        .media-card:hover img {
+            transform: scale(1.04);
+        }
+        .media-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5, 7, 9, 0.92) 0%, rgba(5, 7, 9, 0.22) 50%, rgba(5, 7, 9, 0.35) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.85rem;
+        }
+        .media-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .media-tag {
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            background: rgba(6, 7, 9, 0.78);
+            border: 1px solid rgba(0, 255, 65, 0.35);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            backdrop-filter: blur(6px);
+        }
+        .media-play-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(0, 255, 65, 0.92);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 28px rgba(0, 255, 65, 0.5);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .media-card:hover .media-play-circle {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: #ffffff;
+        }
+        .media-bottom-info {
+            text-align: left;
+        }
+        .media-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+            margin: 0;
+        }
+        .media-sub {
+            font-size: 0.74rem;
+            color: #9ca3af;
+            margin-top: 0.15rem;
+            display: block;
+        }
+
+        /* Multi-reel Mini Switcher Strip */
+        .reel-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            justify-content: center;
+            margin-top: 0.8rem;
+        }
+        .reel-pill {
+            padding: 0.35rem 0.7rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: #d1d5db;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .reel-pill:hover, .reel-pill.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        /* Metrics + Proof Showcase (Slide 3) */
+        .metrics-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .metrics-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .metric-kpi {
+            background: linear-gradient(145deg, rgba(0, 255, 65, 0.11) 0%, rgba(0, 255, 65, 0.02) 100%);
+            border: 1px solid rgba(0, 255, 65, 0.28);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+        }
+        .metric-kpi-num {
+            font-family: var(--font-mono);
+            font-size: clamp(1.45rem, 2.2vw, 2rem);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+        .metric-kpi-lbl {
+            font-size: 0.74rem;
+            color: #d1d5db;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        /* B2B 2x2 Media Grid (Slide 6) */
+        .b2b-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+        }
+
+        /* 4 Pillars Methodology Grid (Slide 7) */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.9rem;
+            margin: 1.5rem 0 1.75rem 0;
+        }
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.022);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.15rem;
+            transition: var(--transition);
+        }
+        .pillar-card:hover {
+            border-color: rgba(0, 255, 65, 0.35);
+            transform: translateY(-3px);
+        }
+        .pillar-num {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.45rem;
+        }
+        .pillar-card h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            color: #fff;
+        }
+        .pillar-card p {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Bottom 4-pillar strip inside frame */
+        .frame-footer-bar {
+            background: rgba(0, 0, 0, 0.42);
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
+        /* Projects Catalog Modal */
+        .port-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 9, 0.92);
+            backdrop-filter: blur(14px);
+            z-index: 9500;
+            display: none;
+            overflow-y: auto;
+            padding: 2rem 1.25rem 3.5rem;
+        }
+        .port-modal.open { display: block; }
+        .port-modal-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+        .port-modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.35rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .filter-bar {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding: 0.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            margin-bottom: 1.4rem;
+        }
+        .filter-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 7px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        .filter-btn:hover { color: #fff; }
+        .filter-btn.active {
+            background: var(--primary);
+            color: #000;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1rem;
+        }
+        .project-card {
+            background: rgba(16, 19, 24, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 13px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .project-card:hover {
+            border-color: rgba(0, 255, 65, 0.42);
+            transform: translateY(-3px);
+        }
+        .project-card-thumb {
+            position: relative;
+            height: 165px;
+            background: #070a0d;
+            overflow: hidden;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .project-card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+        .project-card-thumb:hover img { transform: scale(1.05); }
+        .project-card-body {
+            padding: 1.05rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .card-tag {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            display: block;
+            margin-bottom: 0.35rem;
+        }
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.35rem;
+        }
+        .card-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .card-chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.38rem 0.72rem;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: #e5e7eb;
+        }
+        .card-chip-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+        .card-chip-btn.neon {
+            border-color: rgba(0, 255, 65, 0.35);
+            background: rgba(0, 255, 65, 0.1);
+            color: var(--primary);
+        }
+        .card-chip-btn.neon:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* Cinema Video / Image Lightbox */
+        .cinema-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 8, 0.94);
+            backdrop-filter: blur(16px);
+            z-index: 9800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+        .cinema-modal.open { display: flex; }
+        .cinema-shell {
+            width: 100%;
+            max-width: 960px;
+            background: #0d1014;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            max-height: 92vh;
+        }
+        .cinema-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.15rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .cinema-title-wrap { min-width: 0; }
+        .cinema-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        .cinema-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin: 0.1rem 0 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cinema-stage {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 100%;
+            min-height: 360px;
+            max-height: 70vh;
+            overflow: hidden;
+        }
+        .cinema-stage.ratio-vertical iframe {
+            width: min(100%, 390px);
+            height: min(68vh, 660px);
+            border: none;
+        }
+        .cinema-stage.ratio-landscape iframe {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 68vh;
+            border: none;
+        }
+        .cinema-stage img {
+            max-width: 100%;
+            max-height: 68vh;
+            object-fit: contain;
+            display: block;
+        }
+        .cinema-foot {
+            padding: 0.75rem 1.15rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .cinema-switcher {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 960px) {
+            .port-split { grid-template-columns: 1fr; gap: 1.5rem; }
+            .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+            .port-dots { display: none; }
+            .port-frame-inner { padding: 1.5rem; }
+        }
+        @media (max-width: 600px) {
+            .b2b-grid, .metrics-row-2, .pillars-grid { grid-template-columns: 1fr; }
+            .port-frame-inner { padding: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="tech-grid-bg"></div>
+    <div class="noise"></div>
+
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">
+                <img src="/birraverde.png" alt="Birraverde">
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/servicios/">Servicios</a></li>
+                <li><a href="/sello/">Sello</a></li>
+                <li><a href="/portafolio/" style="color: var(--primary);">Portafolio</a></li>
+                <li><a href="/sala/">Reservar Sala</a></li>
+                <li><a href="/login" id="navAuthLink" class="btn btn-outline" style="padding: 0.5rem 1.5rem">Iniciar Sesión</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <!-- Floating Section Indicator -->
+    <aside class="port-dots" aria-label="Navegación de casos">
+        <a href="#slide-1" title="01. Portada" class="active"></a>
+        <a href="#slide-2" title="02. Nosotros"></a>
+        <a href="#slide-3" title="03. Tracción Orgánica +1M"></a>
+        <a href="#slide-4" title="04. Chalintech & Expo Robot"></a>
+        <a href="#slide-5" title="05. Una Casa en Biarritz"></a>
+        <a href="#slide-6" title="06. Contenido para Marcas & B2B"></a>
+        <a href="#slide-7" title="07. Metodología & Catálogo"></a>
+    </aside>
+
+    <!-- 01: PORTADA -->
+    <section id="slide-1" class="port-hero port-slide">
+        <canvas id="hero-canvas"></canvas>
+        <div class="port-hero-inner">
+            <span class="port-badge">Dossier Comercial &amp; Portafolio</span>
+            <img src="/birraverde.png" alt="Birraverde Studio" class="port-hero-logo">
+            <h1>Producción Audiovisual, Marketing y <span>Desarrollo 360°</span></h1>
+            <p class="port-hero-sub">
+                Transformamos atención en posicionamiento y ventas mediante contenido cinematográfico de alto impacto, estrategia digital, tracción orgánica y tecnología.
+            </p>
+            <div class="port-hero-actions">
+                <a href="#slide-2" class="btn btn-primary btn-sm-port">Explorar Casos ↓</a>
+                <button type="button" class="btn btn-outline btn-sm-port" onclick="openProjectsModal()">Ver Catálogo de Proyectos ↗</button>
+            </div>
+            <div class="port-hero-meta">
+                <span>birraverde.com</span>
+                <span class="sep">•</span>
+                <span>@birraverde</span>
+                <span class="sep">•</span>
+                <span>@birraverdestudios</span>
+                <span class="sep">•</span>
+                <span>Buenos Aires, Argentina</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02: NOSOTROS -->
+    <section id="slide-2" class="port-section port-slide">
+        <div class="container">
+            <div class="port-frame">
+                <div class="port-frame-inner">
+                    <div class="port-split">
+                        <div>
+                            <div class="port-kicker">01 · Agencia Creativa &amp; Producción 360°</div>
+                            <h2 class="port-h2">No hacemos posteos. <span>Construimos ecosistemas.</span></h2>
+                            <p class="port-lead">
+                                Desde producción audiovisual cinematográfica en estudio y locación hasta gestión integral de redes, análisis de tendencias, pauta orientada a leads y desarrollo web de alto rendimiento.
+                            </p>
+                            <div class="case-points">
+                                <div class="case-point"><strong>Enfoque integral:</strong> Unimos dirección creativa, rodaje, edición dinámica y estrategia comercial bajo un mismo techo.</div>
+                                <div class="case-point"><strong>Ecosistema propio:</strong> Estudio de grabación, sala de producción y equipo técnico dedicado en Buenos Aires.</div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-primary btn-sm-port" onclick="openProjectsModal()">Explorar Todos los Proyectos ↗</button>
+                                <a href="/sala/" class="btn btn-outline btn-sm-port">Reservar Sala</a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="media-card media-card-vertical" onclick="openMediaSet('birraverde', 0)">
+                                <img src="https://drive.google.com/thumbnail?id=1Xrg-VPR2T2vkrnfjvlZ5WEHM5yk0DxOg&sz=w800" alt="BirraVerde Studio Reel" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row">
+                                        <span class="media-tag">Reel Oficial</span>
+                                        <span class="media-tag">HD Vertical</span>
+                                    </div>
+                                    <div class="media-play-circle">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title">BirraVerde Studio — Producción &amp; BTS</p>
+                                        <span class="media-sub">Clic para reproducir reel</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="frame-footer-bar">
+                    <span>01. GESTIÓN INTEGRAL DE REDES</span>
+                    <span>02. PRODUCCIÓN AUDIOVISUAL</span>
+                    <span>03. PERFORMANCE, ALGORITMO &amp; LEADS</span>
+                    <span>04. DESARROLLO WEB &amp; STREAMING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03: CASO DE ÉXITO 01 — TRACCIÓN ORGÁNICA (+1M) -->
+    <section id="slide-3" class="port-section port-slide">
+        <div class="container">
+            <div class="port-frame">
+                <div class="port-frame-inner">
+                    <div class="port-split">
+                        <div>
+                            <div class="port-kicker">Caso de Éxito 01 · Tracción Orgánica &amp; Algoritmo</div>
+                            <h2 class="port-h2"><span>+1.000.000</span> de Reproducciones Orgánicas</h2>
+                            <p class="port-lead">
+                                Lectura estratégica de tendencias y formatos de alta retención para escalar el alcance orgánico de cuentas que confían en nosotros y convertir visibilidad en oportunidades comerciales.
+                            </p>
+                            <div class="case-points">
+                                <div class="case-point"><strong>El Reto:</strong> Romper la barrera del algoritmo sin depender de pauta inicial, captando atención masiva en audiencias altamente competitivas.</div>
+                                <div class="case-point"><strong>Qué Hacemos:</strong> Analizamos tendencias en tiempo real, diseñamos ganchos visuales y producimos piezas de ritmo cinematográfico pensadas para maximizar retención y compartidos (validado en <em>MAQUINADEVAPOR</em>).</div>
+                                <div class="case-point"><strong>El Impacto:</strong> Más de <strong>1.000.000 de visualizaciones orgánicas</strong> y <strong>+85.500 likes</strong> en piezas clave sin inversión publicitaria.</div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-primary btn-sm-port" onclick="openMediaSet('maquinadevapor', 0)">▶ Ver Reels del Caso</button>
+                                <a href="https://www.instagram.com/maquinadevapor.ok" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port">Ver @maquinadevapor.ok ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="metrics-col">
+                            <div class="metrics-row-2">
+                                <div class="metric-kpi">
+                                    <div class="metric-kpi-num">+1.000.000</div>
+                                    <div class="metric-kpi-lbl">Vistas orgánicas</div>
+                                </div>
+                                <div class="metric-kpi">
+                                    <div class="metric-kpi-num">+85.5K</div>
+                                    <div class="metric-kpi-lbl">Likes sin pauta</div>
+                                </div>
+                            </div>
+
+                            <!-- Real Verified Screenshot + Reels Switcher -->
+                            <div class="media-card media-card-landscape" id="mqdvPreviewCard" onclick="openMediaSet('maquinadevapor', activeCaseIdx.maquinadevapor)">
+                                <img id="mqdvPreviewImg" src="https://drive.google.com/thumbnail?id=1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc&sz=w1000" alt="Captura verificada 1 millón de reproducciones Maquinadevapor" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row">
+                                        <span class="media-tag" id="mqdvPreviewTag">Captura Oficial · +1M Views</span>
+                                    </div>
+                                    <div class="media-play-circle" id="mqdvPlayIcon">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title" id="mqdvPreviewTitle">Métricas verificadas @maquinadevapor.ok</p>
+                                        <span class="media-sub" id="mqdvPreviewSub">Clic para ampliar o reproducir los reels</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="reel-switcher" id="mqdvSwitcher">
+                                <button type="button" class="reel-pill active" onclick="selectCasePreview('maquinadevapor', 0, this)">📊 Captura +1M</button>
+                                <button type="button" class="reel-pill" onclick="selectCasePreview('maquinadevapor', 1, this)">▶ Reel Gol de Messi</button>
+                                <button type="button" class="reel-pill" onclick="selectCasePreview('maquinadevapor', 2, this)">▶ Reel Estudio MQDV</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="frame-footer-bar">
+                    <span>01. GESTIÓN INTEGRAL DE REDES</span>
+                    <span>02. PRODUCCIÓN AUDIOVISUAL</span>
+                    <span>03. PERFORMANCE, ALGORITMO &amp; LEADS</span>
+                    <span>04. DESARROLLO WEB &amp; STREAMING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04: CASO DE ÉXITO 02 — CHALINTECH & EXPO ROBOT -->
+    <section id="slide-4" class="port-section port-slide">
+        <div class="container">
+            <div class="port-frame">
+                <div class="port-frame-inner">
+                    <div class="port-split">
+                        <div>
+                            <div class="port-kicker">Caso de Éxito 02 · Gestión Integral 360°</div>
+                            <h2 class="port-h2">Chalintech &amp; <span>Expo Robot</span></h2>
+                            <p class="port-lead">
+                                Administración integral actual de <strong>@chalintech</strong>, planificación estratégica, producción audiovisual cinematográfica, Reels dinámicos, motion graphics y cobertura completa de eventos tecnológicos masivos como Expo Rural y Nerdearla.
+                            </p>
+                            <div class="case-points">
+                                <div class="case-point"><strong>Cobertura de Eventos:</strong> Rodaje ágil en vivo en Expo Rural y Nerdearla con edición rápida orientada a retención.</div>
+                                <div class="case-point"><strong>Identidad Tech:</strong> Contenido de taller, robótica y comunidad con subtitulado dinámico y estética de marca consistente.</div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-primary btn-sm-port" onclick="openMediaSet('chalintech', activeCaseIdx.chalintech)">▶ Ver Reels (3 piezas)</button>
+                                <a href="https://www.instagram.com/chalintech" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port">Ver @chalintech ↗</a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="media-card media-card-vertical" onclick="openMediaSet('chalintech', activeCaseIdx.chalintech)">
+                                <img id="chalinPreviewImg" src="https://drive.google.com/thumbnail?id=1qhWxQdbzD5pIYOy0-j97VtiqWpuJ9Aqr&sz=w800" alt="Chalintech Expo Rural Reel" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row">
+                                        <span class="media-tag" id="chalinPreviewTag">Reel 01 / 03</span>
+                                    </div>
+                                    <div class="media-play-circle">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title" id="chalinPreviewTitle">Cobertura Expo Rural — Robótica</p>
+                                        <span class="media-sub">Clic para reproducir en pantalla completa</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="reel-switcher">
+                                <button type="button" class="reel-pill active" onclick="selectCasePreview('chalintech', 0, this)">▶ Expo Rural</button>
+                                <button type="button" class="reel-pill" onclick="selectCasePreview('chalintech', 1, this)">▶ Taller TDI</button>
+                                <button type="button" class="reel-pill" onclick="selectCasePreview('chalintech', 2, this)">▶ Nerdearla</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="frame-footer-bar">
+                    <span>01. GESTIÓN INTEGRAL DE REDES</span>
+                    <span>02. PRODUCCIÓN AUDIOVISUAL</span>
+                    <span>03. PERFORMANCE, ALGORITMO &amp; LEADS</span>
+                    <span>04. DESARROLLO WEB &amp; STREAMING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05: CASO DE ÉXITO 03 — UNA CASA EN BIARRITZ -->
+    <section id="slide-5" class="port-section port-slide">
+        <div class="container">
+            <div class="port-frame">
+                <div class="port-frame-inner">
+                    <div class="port-split">
+                        <div>
+                            <div class="port-kicker">Caso de Éxito 03 · Gestión de Redes &amp; Teatro</div>
+                            <h2 class="port-h2">Una Casa en <span>Biarritz</span></h2>
+                            <p class="port-lead">
+                                Más de 6.000 espectadores, +400 funciones realizadas y más de 4 años en cartel en Teatro Off, salas de referencia y los principales festivales de teatro de Buenos Aires.
+                            </p>
+                            <div class="metrics-row-2" style="margin-bottom: 1.35rem;">
+                                <div class="metric-kpi">
+                                    <div class="metric-kpi-num">+6.000</div>
+                                    <div class="metric-kpi-lbl">Espectadores</div>
+                                </div>
+                                <div class="metric-kpi">
+                                    <div class="metric-kpi-num">+400</div>
+                                    <div class="metric-kpi-lbl">Funciones realizadas</div>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-primary btn-sm-port" onclick="openMediaSet('biarritz', 0)">▶ Reproducir Reel</button>
+                                <a href="https://www.instagram.com/unacasaenbiarritz" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port">Ver @unacasaenbiarritz ↗</a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="media-card media-card-vertical" onclick="openMediaSet('biarritz', 0)">
+                                <img src="https://drive.google.com/thumbnail?id=1r6etiSUGKqjJ2leltDl-ZiisrqrkK15d&sz=w800" alt="Una Casa en Biarritz Reel" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row">
+                                        <span class="media-tag">Teatro &amp; Cultura</span>
+                                    </div>
+                                    <div class="media-play-circle">
+                                        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title">Una Casa en Biarritz — Reel Oficial</p>
+                                        <span class="media-sub">Clic para reproducir</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="frame-footer-bar">
+                    <span>01. GESTIÓN INTEGRAL DE REDES</span>
+                    <span>02. PRODUCCIÓN AUDIOVISUAL</span>
+                    <span>03. PERFORMANCE, ALGORITMO &amp; LEADS</span>
+                    <span>04. DESARROLLO WEB &amp; STREAMING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06: CASO DE ÉXITO 04 — CONTENIDO PARA MARCAS & B2B -->
+    <section id="slide-6" class="port-section port-slide">
+        <div class="container">
+            <div class="port-frame">
+                <div class="port-frame-inner">
+                    <div class="port-split">
+                        <div>
+                            <div class="port-kicker">Caso de Éxito 04 · Producción Comercial &amp; B2B</div>
+                            <h2 class="port-h2">Contenido para <span>Marcas &amp; B2B</span></h2>
+                            <p class="port-lead">
+                                Piezas audiovisuales de estética cinematográfica y comunicación institucional adaptadas a consultoras B2B, joyería, gastronomía y marcas digitales.
+                            </p>
+                            <div class="case-points">
+                                <div class="case-point"><strong>Leren Consulting (B2B):</strong> Video corporativo 4K para LinkedIn y cobertura en <em>eCommerce Day Buenos Aires</em>.</div>
+                                <div class="case-point"><strong>Plata Lappas (Joyería):</strong> Reels de producto con dirección de arte editorial y acabado de alta gama.</div>
+                                <div class="case-point"><strong>Salsarte &amp; La Sexy Ama:</strong> Contenido visual gastronómico y Reels dinámicos diseñados para retención y conversión.</div>
+                            </div>
+                            <div class="btn-group">
+                                <a href="https://www.linkedin.com/posts/leren-consulting_esta-vez-el-ecommerce-day-tambi%C3%A9n-se-vivi%C3%B3-activity-7502815071979548672-UGXg" target="_blank" rel="noopener" class="card-chip-btn neon">Leren LinkedIn ↗</a>
+                                <a href="https://www.instagram.com/plata_lappas" target="_blank" rel="noopener" class="card-chip-btn neon">@plata_lappas ↗</a>
+                                <a href="https://www.instagram.com/salsarte.catering" target="_blank" rel="noopener" class="card-chip-btn neon">@salsarte.catering ↗</a>
+                                <a href="https://www.instagram.com/lasexyama" target="_blank" rel="noopener" class="card-chip-btn neon">@lasexyama ↗</a>
+                            </div>
+                        </div>
+
+                        <!-- 4 Real Brand Video Cards -->
+                        <div class="b2b-grid">
+                            <div class="media-card media-card-square" onclick="openMediaSet('leren', 0)">
+                                <img src="https://drive.google.com/thumbnail?id=15Qs0LyJ3x-5nym-7fZliTl4VRqY51W3q&sz=w800" alt="Leren Consulting eCommerce Day 4K" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row"><span class="media-tag">4K · B2B</span></div>
+                                    <div class="media-play-circle" style="width: 44px; height: 44px;">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title">Leren Consulting</p>
+                                        <span class="media-sub">Video Institucional 4K</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="media-card media-card-square" onclick="openMediaSet('platalappas', 0)">
+                                <img src="https://drive.google.com/thumbnail?id=1X52JYil5SqX7eLHP9KKpVTkSB6UPg6Tl&sz=w800" alt="Plata Lappas Reel Producto" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row"><span class="media-tag">Editorial</span></div>
+                                    <div class="media-play-circle" style="width: 44px; height: 44px;">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title">Plata Lappas</p>
+                                        <span class="media-sub">Pieza Visual de Producto</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="media-card media-card-square" onclick="openMediaSet('salsarte', 0)">
+                                <img src="https://drive.google.com/thumbnail?id=1BsfoGm9B7Z4PD0qTnL5zJJ5XiruLmnVH&sz=w800" alt="Salsarte Catering Reel" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row"><span class="media-tag">Gastronomía</span></div>
+                                    <div class="media-play-circle" style="width: 44px; height: 44px;">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title">Salsarte Catering</p>
+                                        <span class="media-sub">Contenido Gastronómico</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="media-card media-card-square" onclick="openMediaSet('lasexyama', 0)">
+                                <img src="https://drive.google.com/thumbnail?id=1h88B2KChodXT4kS9qSnT0ZVkQY7TdrIL&sz=w800" alt="La Sexy Ama Reel" loading="lazy">
+                                <div class="media-overlay">
+                                    <div class="media-top-row"><span class="media-tag">Reel Marca</span></div>
+                                    <div class="media-play-circle" style="width: 44px; height: 44px;">
+                                        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                    </div>
+                                    <div class="media-bottom-info">
+                                        <p class="media-title">La Sexy Ama</p>
+                                        <span class="media-sub">Reel Dinámico de Marca</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="frame-footer-bar">
+                    <span>01. GESTIÓN INTEGRAL DE REDES</span>
+                    <span>02. PRODUCCIÓN AUDIOVISUAL</span>
+                    <span>03. PERFORMANCE, ALGORITMO &amp; LEADS</span>
+                    <span>04. DESARROLLO WEB &amp; STREAMING</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 07: METODOLOGÍA 4 PILARES & CATÁLOGO -->
+    <section id="slide-7" class="port-section port-slide" style="border-bottom: none;">
+        <div class="container">
+            <div class="port-frame">
+                <div class="port-frame-inner">
+                    <div class="port-kicker">Metodología de Trabajo · Escalabilidad &amp; Resultados</div>
+                    <h2 class="port-h2">Cómo impulsamos tu marca <span>de punta a punta</span></h2>
+                    <p class="port-lead" style="max-width: 780px;">
+                        Combinamos análisis de tendencias, producción cinematográfica y tecnología para construir activos digitales que posicionan y generan oportunidades comerciales reales.
+                    </p>
+
+                    <div class="pillars-grid">
+                        <div class="pillar-card">
+                            <div class="pillar-num">PILAR 01</div>
+                            <h3>Gestión Integral 360°</h3>
+                            <p>Planificación estratégica, calendario editorial, identidad visual y administración completa de tus canales digitales.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-num">PILAR 02</div>
+                            <h3>Producción Audiovisual</h3>
+                            <p>Rodaje, dirección y edición cinematográfica para Reels, comerciales, eventos y videos corporativos B2B.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-num">PILAR 03</div>
+                            <h3>Algoritmo, Pauta &amp; Leads</h3>
+                            <p>Lectura activa de tendencias para traccionar alcance orgánico y campañas enfocadas en captación de clientes.</p>
+                        </div>
+                        <div class="pillar-card">
+                            <div class="pillar-num">PILAR 04</div>
+                            <h3>Desarrollo Web &amp; Streaming</h3>
+                            <p>Sitios web de alta conversión, landing pages comerciales y producciones multicámara en vivo.</p>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-primary btn-sm-port" onclick="openProjectsModal()">Explorar Catálogo Completo (10 Proyectos) ↗</button>
+                        <a href="/sala/" class="btn btn-outline btn-sm-port">Reservar Sala</a>
+                        <a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port">Contactar @birraverde ↗</a>
+                    </div>
+                </div>
+                <div class="frame-footer-bar">
+                    <span>BIRRAVERDE STUDIO</span>
+                    <span>BUENOS AIRES, ARGENTINA</span>
+                    <span>ADMIN@BIRRAVERDE.COM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 3rem 0; border-top: 1px solid var(--glass-border); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+        <div class="container">
+            <p>&copy; 2026 Birraverde. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL CATÁLOGO COMPLETO DE PROYECTOS -->
+    <div id="projects-modal" class="port-modal" role="dialog" aria-label="Catálogo de proyectos">
+        <div class="port-modal-inner">
+            <div class="port-modal-head">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="/birraverde.png" alt="Birraverde" style="height: 34px;">
+                    <span class="port-badge" style="margin: 0;">15 Piezas Audiovisuales</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm-port" onclick="closeProjectsModal()">✕ Volver al Portafolio</button>
+            </div>
+
+            <h2 class="port-h2" style="margin-bottom: 0.4rem;">Catálogo de <span>Proyectos</span></h2>
+            <p class="port-lead" style="margin-bottom: 1.25rem;">Directorio completo de cuentas gestionadas, producciones B2B, live sessions y casos de tracción orgánica con videos listos para reproducir.</p>
+
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" onclick="filterProjects('all', this)">Todos (10)</button>
+                <button type="button" class="filter-btn" onclick="filterProjects('gestion', this)">Gestión Integral 360°</button>
+                <button type="button" class="filter-btn" onclick="filterProjects('corporativo', this)">Corporativo, B2B &amp; Gastronomía</button>
+                <button type="button" class="filter-btn" onclick="filterProjects('traccion', this)">Tracción Orgánica &amp; Producciones</button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid"></div>
+        </div>
+    </div>
+
+    <!-- CINEMA VIDEO / IMAGE LIGHTBOX -->
+    <div id="cinema-modal" class="cinema-modal" role="dialog" aria-label="Reproductor multimedia">
+        <div class="cinema-shell">
+            <div class="cinema-head">
+                <div class="cinema-title-wrap">
+                    <div class="cinema-kicker" id="cinemaKicker">PROYECTO</div>
+                    <h3 class="cinema-title" id="cinemaTitle">Reproduciendo...</h3>
+                </div>
+                <button type="button" class="card-chip-btn" onclick="closeCinema()" style="padding: 0.4rem 0.8rem;">✕ Cerrar</button>
+            </div>
+            <div class="cinema-stage ratio-vertical" id="cinemaStage"></div>
+            <div class="cinema-foot">
+                <div class="cinema-switcher" id="cinemaSwitcher"></div>
+                <a id="cinemaDriveLink" href="#" target="_blank" rel="noopener" class="card-chip-btn">Abrir en Drive ↗</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Complete Media Registry from Google Drive folder "VIDEOS PARA PORTAFOLIO"
+        const MEDIA_SETS = {
+            birraverde: {
+                kicker: 'BirraVerde Studios · Ecosistema Propio',
+                items: [
+                    { id: '1Xrg-VPR2T2vkrnfjvlZ5WEHM5yk0DxOg', title: 'BirraVerde Studio — Reel Producción & BTS', label: 'Reel Studio', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            maquinadevapor: {
+                kicker: 'MAQUINADEVAPOR · +1.000.000 Reproducciones',
+                items: [
+                    { id: '1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc', title: 'Métricas Verificadas (+1M Views · 85.5K Likes)', label: 'Captura +1M', type: 'image', ratio: 'landscape' },
+                    { id: '1VJ7lTQ09OcYStb6eXjFie3rl6hpO6z6C', title: 'Reel Viral — Gol de Messi', label: 'Reel Gol de Messi', type: 'video', ratio: 'vertical' },
+                    { id: '1oMtWh0S0ArKbYZ4UtyIs1VEwnHo1cwdb', title: 'Reel 1 — Estudio MQDV', label: 'Reel Estudio MQDV', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            chalintech: {
+                kicker: 'Chalintech & Expo Robot · Gestión Integral 360°',
+                items: [
+                    { id: '1qhWxQdbzD5pIYOy0-j97VtiqWpuJ9Aqr', title: 'Cobertura Expo Rural — Robótica', label: 'Expo Rural', type: 'video', ratio: 'vertical' },
+                    { id: '1knT4G3GpMPtQbi493lIu0XjaLTg0jYhP', title: 'Reel Taller TDI — Chalintech', label: 'Taller TDI', type: 'video', ratio: 'vertical' },
+                    { id: '1lEyqksHswuQrnWNLzeID-9bU5buLP8K-', title: 'Cobertura Nerdearla — Chalintech', label: 'Nerdearla', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            biarritz: {
+                kicker: 'Una Casa en Biarritz · Teatro & Redes',
+                items: [
+                    { id: '1r6etiSUGKqjJ2leltDl-ZiisrqrkK15d', title: 'Una Casa en Biarritz — Reel Oficial', label: 'Reel Biarritz', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            jagtenn: {
+                kicker: 'Jagtenn Oficial · Lanzamiento & Identidad',
+                items: [
+                    { id: '107_xZ4xzJ0QZJjvL1Pkn5eHS7itfi_M6', title: 'Jagtenn — Reel Promo Lanzamiento', label: 'Reel Promo', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            leren: {
+                kicker: 'Leren Consulting · Institucional B2B 4K',
+                items: [
+                    { id: '15Qs0LyJ3x-5nym-7fZliTl4VRqY51W3q', title: 'Leren Consulting — Video Completo 4K (eCommerce Day)', label: 'Video 4K', type: 'video', ratio: 'landscape' }
+                ]
+            },
+            platalappas: {
+                kicker: 'Plata Lappas · Joyería & Dirección de Arte',
+                items: [
+                    { id: '1X52JYil5SqX7eLHP9KKpVTkSB6UPg6Tl', title: 'Plata Lappas — Reel Editorial de Producto', label: 'Reel Producto', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            salsarte: {
+                kicker: 'Salsarte Catering · Contenido Gastronómico',
+                items: [
+                    { id: '1BsfoGm9B7Z4PD0qTnL5zJJ5XiruLmnVH', title: 'Salsarte Catering — Reel Producto Fondo Blanco', label: 'Reel Catering', type: 'video', ratio: 'landscape' }
+                ]
+            },
+            lasexyama: {
+                kicker: 'La Sexy Ama · Reels Comerciales',
+                items: [
+                    { id: '1h88B2KChodXT4kS9qSnT0ZVkQY7TdrIL', title: 'La Sexy Ama — Reel 4 Dinámico', label: 'Reel LSA', type: 'video', ratio: 'vertical' }
+                ]
+            },
+            diegosmith: {
+                kicker: 'Diego Smith · Live Sessions & Producción',
+                items: [
+                    { id: '1oCbubj3TgRPvKX_1EENIXEZIfpWBgFBZ', title: 'Diego Smith — Reel 1 Producción', label: 'Reel 1', type: 'video', ratio: 'vertical' },
+                    { id: '1StPJ8YAvc_i5JrWLK-zvUT7C5SFWeaYU', title: 'Diego Smith — Reel 2 Producción', label: 'Reel 2', type: 'video', ratio: 'vertical' }
+                ]
+            }
+        };
+
+        const PROJECTS_CATALOG = [
+            {
+                cat: 'gestion',
+                setKey: 'chalintech',
+                tag: 'Gestión Integral Actual · Tecnología & Eventos',
+                title: 'Chalintech & Expo Robot',
+                desc: 'Administración integral actual de la cuenta, estrategia de contenido, Reels dinámicos, motion graphics y cobertura audiovisual de Expo Rural y Nerdearla.',
+                links: [{ label: '@chalintech ↗', url: 'https://www.instagram.com/chalintech' }]
+            },
+            {
+                cat: 'gestion',
+                setKey: 'biarritz',
+                tag: 'Gestión Integral · +6.000 Espectadores',
+                title: 'Una Casa en Biarritz',
+                desc: 'Administración integral de redes para una obra teatral inmersiva con más de 400 funciones, +4 años en cartel, Teatro Off y festivales de Buenos Aires.',
+                links: [{ label: '@unacasaenbiarritz ↗', url: 'https://www.instagram.com/unacasaenbiarritz' }]
+            },
+            {
+                cat: 'gestion',
+                setKey: 'jagtenn',
+                tag: 'Lanzamiento & Crecimiento Inicial',
+                title: 'Jagtenn Oficial',
+                desc: 'Construcción de identidad visual desde cero y administración integral durante toda la etapa inicial de lanzamiento y consolidación.',
+                links: [{ label: '@jagtenn.oficial ↗', url: 'https://www.instagram.com/jagtenn.oficial' }]
+            },
+            {
+                cat: 'gestion',
+                setKey: 'birraverde',
+                tag: 'Ecosistema Propio · Producción & Streaming',
+                title: 'BirraVerde Studios',
+                desc: 'Producción audiovisual integral, transmisiones multicámara en vivo, eventos y desarrollo de contenido original.',
+                links: [
+                    { label: '@birraverde ↗', url: 'https://www.instagram.com/birraverde' },
+                    { label: '@birraverdestudios ↗', url: 'https://www.instagram.com/birraverdestudios' }
+                ]
+            },
+            {
+                cat: 'corporativo',
+                setKey: 'leren',
+                tag: 'Videos Institucionales B2B · LinkedIn',
+                title: 'Leren Consulting (E-Commerce)',
+                desc: 'Producción de videos corporativos 4K para LinkedIn, cobertura en eCommerce Day Buenos Aires y casos de negocio B2B.',
+                links: [
+                    { label: 'eCommerce Day ↗', url: 'https://www.linkedin.com/posts/leren-consulting_esta-vez-el-ecommerce-day-tambi%C3%A9n-se-vivi%C3%B3-activity-7502815071979548672-UGXg' },
+                    { label: 'Proyecto B2B ↗', url: 'https://www.linkedin.com/posts/leren-consulting_hay-proyectos-que-van-mucho-m%C3%A1s-all%C3%A1-de-dise%C3%B1ar-activity-7493324445726580736-Q4-5' }
+                ]
+            },
+            {
+                cat: 'corporativo',
+                setKey: 'platalappas',
+                tag: 'Producción Audiovisual · Joyería & Diseño',
+                title: 'Plata Lappas',
+                desc: 'Producción de piezas audiovisuales y Reels de producto ejecutados con estética cinematográfica y dirección de arte editorial.',
+                links: [{ label: '@plata_lappas ↗', url: 'https://www.instagram.com/plata_lappas' }]
+            },
+            {
+                cat: 'corporativo',
+                setKey: 'salsarte',
+                tag: 'Gastronomía & Catering',
+                title: 'Salsarte Catering',
+                desc: 'Creación de contenido visual gastronómico, producción de Reels de producto y piezas comerciales para eventos.',
+                links: [{ label: '@salsarte.catering ↗', url: 'https://www.instagram.com/salsarte.catering' }]
+            },
+            {
+                cat: 'corporativo',
+                setKey: 'lasexyama',
+                tag: 'Reels a Medida · Educación & Marca',
+                title: 'La Sexy Ama',
+                desc: 'Producción, rodaje y edición de Reels educativos y comerciales diseñados para alta retención y alcance orgánico.',
+                links: [{ label: '@lasexyama ↗', url: 'https://www.instagram.com/lasexyama' }]
+            },
+            {
+                cat: 'traccion',
+                setKey: 'maquinadevapor',
+                tag: 'Tracción Orgánica · +1.000.000 Reproducciones',
+                title: 'MAQUINADEVAPOR',
+                desc: 'Estrategia de tendencias y formatos de alta retención alcanzando +1.000.000 de reproducciones orgánicas y +85.500 likes en Reels.',
+                links: [{ label: '@maquinadevapor.ok ↗', url: 'https://www.instagram.com/maquinadevapor.ok' }]
+            },
+            {
+                cat: 'traccion',
+                setKey: 'diegosmith',
+                tag: 'Producción Audiovisual · Live Sessions',
+                title: 'Diego Smith',
+                desc: 'Rodaje independiente de Live Sessions en estudio, cobertura audiovisual de lanzamientos y piezas promocionales.',
+                links: [{ label: '@diegosmithl ↗', url: 'https://www.instagram.com/diegosmithl' }]
+            }
+        ];
+
+        const activeCaseIdx = {
+            maquinadevapor: 0,
+            chalintech: 0
+        };
+
+        function selectCasePreview(setKey, idx, btn) {
+            activeCaseIdx[setKey] = idx;
+            const set = MEDIA_SETS[setKey];
+            const item = set.items[idx];
+            if (!item) return;
+
+            btn.parentElement.querySelectorAll('.reel-pill').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (setKey === 'maquinadevapor') {
+                document.getElementById('mqdvPreviewImg').src = `https://drive.google.com/thumbnail?id=${item.id}&sz=w1000`;
+                document.getElementById('mqdvPreviewTag').textContent = item.type === 'image' ? 'Captura Oficial · +1M Views' : `Video · ${item.label}`;
+                document.getElementById('mqdvPreviewTitle').textContent = item.title;
+                document.getElementById('mqdvPlayIcon').innerHTML = item.type === 'image'
+                    ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+                    : '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+            } else if (setKey === 'chalintech') {
+                document.getElementById('chalinPreviewImg').src = `https://drive.google.com/thumbnail?id=${item.id}&sz=w800`;
+                document.getElementById('chalinPreviewTag').textContent = `Reel 0${idx + 1} / 0${set.items.length}`;
+                document.getElementById('chalinPreviewTitle').textContent = item.title;
+            }
+        }
+
+        // Render Projects Catalog Modal Cards
+        function renderCatalog(filterCat = 'all') {
+            const grid = document.getElementById('projects-grid');
+            const list = filterCat === 'all' ? PROJECTS_CATALOG : PROJECTS_CATALOG.filter(p => p.cat === filterCat);
+
+            grid.innerHTML = list.map(p => {
+                const mediaSet = MEDIA_SETS[p.setKey];
+                const thumbItem = mediaSet.items[0];
+                const count = mediaSet.items.length;
+                return `
+                    <article class="project-card">
+                        <div class="project-card-thumb" onclick="openMediaSet('${p.setKey}', 0)">
+                            <img src="https://drive.google.com/thumbnail?id=${thumbItem.id}&sz=w800" alt="${p.title}" loading="lazy">
+                            <div class="media-overlay">
+                                <div class="media-top-row">
+                                    <span class="media-tag">${count} ${count === 1 ? 'pieza' : 'piezas'}</span>
+                                </div>
+                                <div class="media-play-circle" style="width: 44px; height: 44px;">
+                                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                </div>
+                                <div></div>
+                            </div>
+                        </div>
+                        <div class="project-card-body">
+                            <div>
+                                <span class="card-tag">${p.tag}</span>
+                                <h3 class="card-title">${p.title}</h3>
+                                <p class="card-desc">${p.desc}</p>
+                            </div>
+                            <div class="card-actions">
+                                <button type="button" class="card-chip-btn neon" onclick="openMediaSet('${p.setKey}', 0)">
+                                    ▶ Ver ${count > 1 ? `Material (${count})` : 'Video'}
+                                </button>
+                                ${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener" class="card-chip-btn">${l.label}</a>`).join('')}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openProjectsModal() {
+            renderCatalog('all');
+            document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+            document.getElementById('projects-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeProjectsModal() {
+            document.getElementById('projects-modal').classList.remove('open');
+            if (!document.getElementById('cinema-modal').classList.contains('open')) {
+                document.body.style.overflow = '';
+            }
+        }
+        function filterProjects(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderCatalog(cat);
+        }
+
+        // Cinema Lightbox Logic
+        let currentCinemaKey = null;
+
+        function openMediaSet(setKey, startIdx = 0) {
+            const set = MEDIA_SETS[setKey];
+            if (!set || !set.items.length) return;
+            currentCinemaKey = setKey;
+            renderCinemaItem(setKey, startIdx);
+            document.getElementById('cinema-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function renderCinemaItem(setKey, idx) {
+            const set = MEDIA_SETS[setKey];
+            const item = set.items[idx] || set.items[0];
+            document.getElementById('cinemaKicker').textContent = set.kicker;
+            document.getElementById('cinemaTitle').textContent = item.title;
+            document.getElementById('cinemaDriveLink').href = `https://drive.google.com/file/d/${item.id}/view`;
+
+            const stage = document.getElementById('cinemaStage');
+            stage.className = `cinema-stage ${item.ratio === 'landscape' ? 'ratio-landscape' : 'ratio-vertical'}`;
+
+            if (item.type === 'image') {
+                stage.innerHTML = `<img src="https://drive.google.com/thumbnail?id=${item.id}&sz=w1600" alt="${item.title}">`;
+            } else {
+                stage.innerHTML = `<iframe src="https://drive.google.com/file/d/${item.id}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+            }
+
+            const switcher = document.getElementById('cinemaSwitcher');
+            if (set.items.length > 1) {
+                switcher.innerHTML = set.items.map((it, i) => `
+                    <button type="button" class="reel-pill ${i === idx ? 'active' : ''}" onclick="renderCinemaItem('${setKey}', ${i})">
+                        ${it.type === 'image' ? '📊' : '▶'} ${it.label}
+                    </button>
+                `).join('');
+            } else {
+                switcher.innerHTML = `<span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">Reproducción directa desde Drive HD</span>`;
+            }
+        }
+
+        function closeCinema() {
+            const modal = document.getElementById('cinema-modal');
+            modal.classList.remove('open');
+            document.getElementById('cinemaStage').innerHTML = '';
+            if (!document.getElementById('projects-modal').classList.contains('open')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.getElementById('cinema-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'cinema-modal') closeCinema();
+        });
+        document.getElementById('projects-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'projects-modal') closeProjectsModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('cinema-modal').classList.contains('open')) closeCinema();
+                else if (document.getElementById('projects-modal').classList.contains('open')) closeProjectsModal();
+            }
+        });
+
+        // Interactive Neon Honeycomb Background on Portada (#00ff41 matching site brand)
+        (function () {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w = 0, h = 0;
+            const mouse = { x: -9999, y: -9999 };
+
+            function resize() {
+                w = canvas.width = canvas.offsetWidth;
+                h = canvas.height = canvas.offsetHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+
+            function draw(time) {
+                ctx.clearRect(0, 0, w, h);
+                const r = 40;
+                const dx = r * 1.732;
+                const dy = r * 1.5;
+                const pulse = 0.5 + 0.5 * Math.sin(time * 0.0016);
+
+                for (let row = -1; row < h / dy + 2; row++) {
+                    for (let col = -1; col < w / dx + 2; col++) {
+                        const cx = col * dx + (row % 2 ? dx / 2 : 0);
+                        const cy = row * dy;
+                        const distCenter = Math.hypot(cx - w / 2, cy - h * 0.45);
+                        const distMouse = Math.hypot(cx - mouse.x, cy - mouse.y);
+
+                        const ambient = Math.max(0, 1 - distCenter / (Math.max(w, h) * 0.52));
+                        const hover = Math.max(0, 1 - distMouse / 190);
+                        const alpha = 0.03 + ambient * (0.09 + 0.04 * pulse) + hover * 0.38;
+
+                        ctx.beginPath();
+                        for (let i = 0; i < 6; i++) {
+                            const ang = (Math.PI / 3) * i - Math.PI / 6;
+                            const x = cx + (r - 2) * Math.cos(ang);
+                            const y = cy + (r - 2) * Math.sin(ang);
+                            if (i === 0) ctx.moveTo(x, y);
+                            else ctx.lineTo(x, y);
+                        }
+                        ctx.closePath();
+                        ctx.strokeStyle = `rgba(0, 255, 65, ${alpha.toFixed(3)})`;
+                        ctx.lineWidth = hover > 0.1 ? 1.5 : 1;
+                        ctx.stroke();
+                        if (hover > 0.06) {
+                            ctx.fillStyle = `rgba(0, 255, 65, ${(hover * 0.11).toFixed(3)})`;
+                            ctx.fill();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        })();
+
+        // Active Slide Dot on Scroll
+        const slides = document.querySelectorAll('.port-slide');
+        const dots = document.querySelectorAll('.port-dots a');
+        window.addEventListener('scroll', () => {
+            let current = 0;
+            slides.forEach((sec, idx) => {
+                if (window.scrollY >= sec.offsetTop - window.innerHeight * 0.4) current = idx;
+            });
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
+        });
+
+        // Mobile Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navOverlay = document.getElementById('navOverlay');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('open');
+                navOverlay.classList.toggle('active');
+            });
+            navOverlay.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+                navOverlay.classList.remove('active');
+            });
+        }
+    </script>
+    <script src="/nav-ui.js"></script>
+</body>
+</html>
