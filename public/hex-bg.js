@@ -114,8 +114,9 @@
       const pulse = 0.5 + 0.5 * Math.sin(time * 0.0014);
       const centerX = w * 0.5;
       const centerY = h * 0.42;
-      const ambientRadius = Math.max(w, h) * 0.58;
+      const ambientRadius = Math.max(w, h) * 0.75;
       const hoverRadius = 210;
+      const waveT = time * 0.0006;
       const rows = Math.ceil(h / DY) + 2;
       const cols = Math.ceil(w / DX) + 2;
 
@@ -132,7 +133,9 @@
 
           const ambient = Math.max(0, 1 - distCenter / ambientRadius);
           const hover = distMouse < hoverRadius ? Math.max(0, 1 - distMouse / hoverRadius) : 0;
-          const alpha = 0.025 + ambient * (0.065 + 0.03 * pulse) + hover * 0.42;
+          // Slow diagonal light wave that sweeps the whole screen so the grid feels alive edge-to-edge
+          const wave = 0.5 + 0.5 * Math.sin((cx + cy) * 0.004 - waveT * 2.2);
+          const alpha = 0.045 + ambient * (0.05 + 0.025 * pulse) + wave * 0.035 + hover * 0.42;
 
           ctx.beginPath();
           ctx.moveTo(cx + hexVerts[0][0], cy + hexVerts[0][1]);
