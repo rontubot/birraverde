@@ -293,30 +293,11 @@
         .media-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(5, 7, 9, 0.92) 0%, rgba(5, 7, 9, 0.22) 50%, rgba(5, 7, 9, 0.35) 100%);
+            background: linear-gradient(to top, rgba(5, 7, 9, 0.92) 0%, rgba(5, 7, 9, 0.14) 55%, rgba(5, 7, 9, 0.08) 100%);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-end;
             padding: 0.85rem;
-        }
-        .media-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.4rem;
-        }
-        .media-tag {
-            font-family: var(--font-mono);
-            font-size: 0.66rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--primary);
-            background: rgba(6, 7, 9, 0.78);
-            border: 1px solid rgba(0, 255, 65, 0.35);
-            padding: 0.2rem 0.55rem;
-            border-radius: 6px;
-            backdrop-filter: blur(6px);
         }
         .media-play-circle {
             position: absolute;
@@ -825,10 +806,6 @@
                             <div class="media-card media-card-vertical" onclick="openMediaSet('birraverde', 0)">
                                 <img src="https://drive.google.com/thumbnail?id=1Xrg-VPR2T2vkrnfjvlZ5WEHM5yk0DxOg&sz=w800" alt="BirraVerde Studio Reel" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row">
-                                        <span class="media-tag">Reel Oficial</span>
-                                        <span class="media-tag">HD Vertical</span>
-                                    </div>
                                     <div class="media-play-circle">
                                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -890,9 +867,6 @@
                             <div class="media-card media-card-landscape" id="mqdvPreviewCard" onclick="openMediaSet('maquinadevapor', activeCaseIdx.maquinadevapor)">
                                 <img id="mqdvPreviewImg" src="https://drive.google.com/thumbnail?id=1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc&sz=w1000" alt="Captura verificada 1 millón de reproducciones Maquinadevapor" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row">
-                                        <span class="media-tag" id="mqdvPreviewTag">Captura Oficial · +1M Views</span>
-                                    </div>
                                     <div class="media-play-circle" id="mqdvPlayIcon">
                                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                                     </div>
@@ -947,9 +921,6 @@
                             <div class="media-card media-card-vertical" onclick="openMediaSet('chalintech', activeCaseIdx.chalintech)">
                                 <img id="chalinPreviewImg" src="https://drive.google.com/thumbnail?id=1qhWxQdbzD5pIYOy0-j97VtiqWpuJ9Aqr&sz=w800" alt="Chalintech Expo Rural Reel" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row">
-                                        <span class="media-tag" id="chalinPreviewTag">Reel 01 / 03</span>
-                                    </div>
                                     <div class="media-play-circle">
                                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -1009,9 +980,6 @@
                             <div class="media-card media-card-vertical" onclick="openMediaSet('biarritz', 0)">
                                 <img src="https://drive.google.com/thumbnail?id=1r6etiSUGKqjJ2leltDl-ZiisrqrkK15d&sz=w800" alt="Una Casa en Biarritz Reel" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row">
-                                        <span class="media-tag">Teatro &amp; Cultura</span>
-                                    </div>
                                     <div class="media-play-circle">
                                         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -1064,7 +1032,6 @@
                             <div class="media-card media-card-square" onclick="openMediaSet('leren', 0)">
                                 <img src="https://drive.google.com/thumbnail?id=15Qs0LyJ3x-5nym-7fZliTl4VRqY51W3q&sz=w800" alt="Leren Consulting eCommerce Day 4K" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row"><span class="media-tag">4K · B2B</span></div>
                                     <div class="media-play-circle" style="width: 44px; height: 44px;">
                                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -1078,7 +1045,6 @@
                             <div class="media-card media-card-square" onclick="openMediaSet('platalappas', 0)">
                                 <img src="https://drive.google.com/thumbnail?id=1X52JYil5SqX7eLHP9KKpVTkSB6UPg6Tl&sz=w800" alt="Plata Lappas Reel Producto" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row"><span class="media-tag">Editorial</span></div>
                                     <div class="media-play-circle" style="width: 44px; height: 44px;">
                                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -1092,7 +1058,6 @@
                             <div class="media-card media-card-square" onclick="openMediaSet('salsarte', 0)">
                                 <img src="https://drive.google.com/thumbnail?id=1BsfoGm9B7Z4PD0qTnL5zJJ5XiruLmnVH&sz=w800" alt="Salsarte Catering Reel" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row"><span class="media-tag">Gastronomía</span></div>
                                     <div class="media-play-circle" style="width: 44px; height: 44px;">
                                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -1106,7 +1071,6 @@
                             <div class="media-card media-card-square" onclick="openMediaSet('lasexyama', 0)">
                                 <img src="https://drive.google.com/thumbnail?id=1h88B2KChodXT4kS9qSnT0ZVkQY7TdrIL&sz=w800" alt="La Sexy Ama Reel" loading="lazy">
                                 <div class="media-overlay">
-                                    <div class="media-top-row"><span class="media-tag">Reel Marca</span></div>
                                     <div class="media-play-circle" style="width: 44px; height: 44px;">
                                         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                     </div>
@@ -1402,14 +1366,12 @@
 
             if (setKey === 'maquinadevapor') {
                 document.getElementById('mqdvPreviewImg').src = `https://drive.google.com/thumbnail?id=${item.id}&sz=w1000`;
-                document.getElementById('mqdvPreviewTag').textContent = item.type === 'image' ? 'Captura Oficial · +1M Views' : `Video · ${item.label}`;
                 document.getElementById('mqdvPreviewTitle').textContent = item.title;
                 document.getElementById('mqdvPlayIcon').innerHTML = item.type === 'image'
                     ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
                     : '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
             } else if (setKey === 'chalintech') {
                 document.getElementById('chalinPreviewImg').src = `https://drive.google.com/thumbnail?id=${item.id}&sz=w800`;
-                document.getElementById('chalinPreviewTag').textContent = `Reel 0${idx + 1} / 0${set.items.length}`;
                 document.getElementById('chalinPreviewTitle').textContent = item.title;
             }
         }
@@ -1428,13 +1390,9 @@
                         <div class="project-card-thumb" onclick="openMediaSet('${p.setKey}', 0)">
                             <img src="https://drive.google.com/thumbnail?id=${thumbItem.id}&sz=w800" alt="${p.title}" loading="lazy">
                             <div class="media-overlay">
-                                <div class="media-top-row">
-                                    <span class="media-tag">${count} ${count === 1 ? 'pieza' : 'piezas'}</span>
-                                </div>
                                 <div class="media-play-circle" style="width: 44px; height: 44px;">
                                     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                                 </div>
-                                <div></div>
                             </div>
                         </div>
                         <div class="project-card-body">
