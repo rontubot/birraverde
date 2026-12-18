@@ -1168,6 +1168,18 @@ const isTrabajosSubdomain = (req) => {
   return extraHosts.includes(rawHost);
 };
 
+const sendTrabajosPresentacion = (res) => {
+  const trabajosFile = join(__dirname, 'dist', 'trabajos', 'index.html');
+  if (!fs.existsSync(trabajosFile)) {
+    return res.status(503).send('Landing en mantenimiento.');
+  }
+  const html = fs
+    .readFileSync(trabajosFile, 'utf8')
+    .replace('<head>', '<head><script>window.__BV_PRESENTACION__=true;</script>');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  return res.send(html);
+};
+
 app.use((req, res, next) => {
   if (!isTrabajosSubdomain(req)) return next();
 
@@ -1186,20 +1198,22 @@ app.use((req, res, next) => {
     return res.redirect(302, '/');
   }
 
-  const trabajosFile = join(__dirname, 'dist', 'trabajos', 'index.html');
-  if (!fs.existsSync(trabajosFile)) {
-    return res.status(503).send('Landing en mantenimiento.');
-  }
-
-  const html = fs
-    .readFileSync(trabajosFile, 'utf8')
-    .replace('<head>', '<head><script>window.__BV_STANDALONE__=true;</script>');
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  return res.send(html);
+  return sendTrabajosPresentacion(res);
 });
 
-// Redirección limpia del nombre anterior /portafolio -> /trabajos/
+// Ruta directa de presentación aislada (/trabajos/presentacion y /trabajos/presentación)
 app.use((req, res, next) => {
+  let decodedPath = req.path;
+  try { decodedPath = decodeURIComponent(req.path); } catch {}
+  const lowerPath = decodedPath.toLowerCase();
+  if (
+    lowerPath === '/trabajos/presentacion' ||
+    lowerPath === '/trabajos/presentacion/' ||
+    lowerPath === '/trabajos/presentación' ||
+    lowerPath === '/trabajos/presentación/'
+  ) {
+    return sendTrabajosPresentacion(res);
+  }
   if (req.path === '/portafolio' || req.path === '/portafolio/') {
     return res.redirect(301, '/trabajos/');
   }

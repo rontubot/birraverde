@@ -10,17 +10,34 @@
     <script>
         (function () {
             var host = (window.location.hostname || '').toLowerCase();
-            var q = new URLSearchParams(window.location.search);
-            if (window.__BV_STANDALONE__ || host.indexOf('trabajos.') === 0 || q.get('standalone') === '1') {
-                window.__BV_STANDALONE__ = true;
-                document.documentElement.classList.add('is-standalone');
+            var path = '';
+            try { path = decodeURIComponent(window.location.pathname || '').toLowerCase(); } catch (e) { path = (window.location.pathname || '').toLowerCase(); }
+            var isPresPath = path === '/trabajos/presentacion' || path === '/trabajos/presentacion/' || path === '/trabajos/presentación' || path === '/trabajos/presentación/';
+            if (window.__BV_PRESENTACION__ || host.indexOf('trabajos.') === 0 || isPresPath) {
+                window.__BV_PRESENTACION__ = true;
+                document.documentElement.classList.add('is-presentacion');
             }
         })();
     </script>
     <style>
-        html.is-standalone .main-domain-only { display: none !important; }
-        html:not(.is-standalone) .standalone-only { display: none !important; }
-        html.is-standalone #bvNavRightControls { display: none !important; }
+        html.is-presentacion .main-domain-only { display: none !important; }
+        html:not(.is-presentacion) .presentacion-only { display: none !important; }
+        html.is-presentacion #bvNavRightControls { display: none !important; }
+        .nav-links a.btn-nav-contact {
+            background: var(--primary) !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            padding: 0.48rem 1.25rem !important;
+            font-size: 0.85rem !important;
+            border-radius: 100px !important;
+            box-shadow: 0 0 18px rgba(0, 255, 65, 0.25);
+        }
+        .nav-links a.btn-nav-contact:hover {
+            background: #ffffff !important;
+            color: #000000 !important;
+            box-shadow: 0 0 24px rgba(0, 255, 65, 0.45);
+            transform: translateY(-1px);
+        }
         .tech-grid-bg {
             position: fixed;
             inset: 0;
@@ -732,11 +749,11 @@
                 <li class="main-domain-only"><a href="/sala/">Reservar Sala</a></li>
                 <li class="main-domain-only"><a href="/login" id="navAuthLink" class="btn btn-outline" style="padding: 0.5rem 1.5rem">Iniciar Sesión</a></li>
 
-                <li class="standalone-only"><a href="#slide-2">Nosotros</a></li>
-                <li class="standalone-only"><a href="#slide-3">Casos</a></li>
-                <li class="standalone-only"><a href="#slide-6">Marcas &amp; B2B</a></li>
-                <li class="standalone-only"><a href="#slide-7">Metodología</a></li>
-                <li class="standalone-only"><a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.48rem 1.25rem; font-size: 0.85rem;">Contactar ↗</a></li>
+                <li class="presentacion-only"><a href="#slide-2">Nosotros</a></li>
+                <li class="presentacion-only"><a href="#slide-3">Casos</a></li>
+                <li class="presentacion-only"><a href="#slide-6">Marcas &amp; B2B</a></li>
+                <li class="presentacion-only"><a href="#slide-7">Metodología</a></li>
+                <li class="presentacion-only"><a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-nav-contact">Contactar ↗</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menú">
                 <span></span><span></span><span></span>
@@ -800,7 +817,7 @@
                             <div class="btn-group">
                                 <button type="button" class="btn btn-primary btn-sm-port" onclick="openProjectsModal()">Explorar Todos los Proyectos ↗</button>
                                 <a href="/sala/" class="btn btn-outline btn-sm-port main-domain-only">Reservar Sala</a>
-                                <a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port standalone-only">Contactar @birraverde ↗</a>
+                                <a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port presentacion-only">Contactar @birraverde ↗</a>
                             </div>
                         </div>
 
@@ -1529,11 +1546,35 @@
             dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
         });
 
-        // Standalone mode: logo scrolls to top instead of leaving landing page
-        if (window.__BV_STANDALONE__) {
+        // Presentation mode: logo scrolls smoothly to top instead of leaving landing page
+        if (window.__BV_PRESENTACION__) {
             const logoLink = document.getElementById('brandLogoLink');
             if (logoLink) logoLink.setAttribute('href', '#slide-1');
         }
+
+        // Smooth scroll for all in-page links WITHOUT modifying the URL hash
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+                const targetId = anchor.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+                const targetEl = document.querySelector(targetId);
+                if (!targetEl) return;
+                e.preventDefault();
+
+                const navEl = document.querySelector('nav');
+                const navOffset = targetId === '#slide-1' ? 0 : (navEl ? navEl.offsetHeight + 8 : 76);
+                const top = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - navOffset);
+                window.scrollTo({ top, behavior: 'smooth' });
+
+                // Close mobile menu if open
+                const hbEl = document.getElementById('hamburger');
+                const nlEl = document.getElementById('navLinks');
+                const noEl = document.getElementById('navOverlay');
+                if (hbEl) hbEl.classList.remove('active');
+                if (nlEl) nlEl.classList.remove('open');
+                if (noEl) noEl.classList.remove('active');
+            });
+        });
 
         // Mobile Hamburger Menu
         const hamburger = document.getElementById('hamburger');
