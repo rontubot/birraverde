@@ -846,7 +846,7 @@
                                 <div class="case-point"><strong>El Impacto:</strong> Más de <strong>1.000.000 de visualizaciones orgánicas</strong> y <strong>+85.500 likes</strong> en piezas clave sin inversión publicitaria.</div>
                             </div>
                             <div class="btn-group">
-                                <button type="button" class="btn btn-primary btn-sm-port" onclick="openMediaSet('maquinadevapor', 0)">▶ Ver Reels del Caso</button>
+                                <button type="button" class="btn btn-primary btn-sm-port" onclick="openMediaSet('maquinadevapor', activeCaseIdx.maquinadevapor)">▶ Reproducir Video</button>
                                 <a href="https://www.instagram.com/maquinadevapor.ok" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port">Ver @maquinadevapor.ok ↗</a>
                             </div>
                         </div>
@@ -863,24 +863,38 @@
                                 </div>
                             </div>
 
-                            <!-- Real Verified Screenshot + Reels Switcher -->
-                            <div class="media-card media-card-landscape" id="mqdvPreviewCard" onclick="openMediaSet('maquinadevapor', activeCaseIdx.maquinadevapor)">
-                                <img id="mqdvPreviewImg" src="https://drive.google.com/thumbnail?id=1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc&sz=w1000" alt="Captura verificada 1 millón de reproducciones Maquinadevapor" loading="lazy">
-                                <div class="media-overlay">
-                                    <div class="media-play-circle" id="mqdvPlayIcon">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <!-- Side-by-side: Playable Reel + Real Verified Metrics Screenshot -->
+                            <div class="metrics-row-2" style="align-items: stretch;">
+                                <div class="media-card" style="aspect-ratio: 9 / 13;" id="mqdvPreviewCard" onclick="openMediaSet('maquinadevapor', activeCaseIdx.maquinadevapor)">
+                                    <img id="mqdvPreviewImg" src="https://drive.google.com/thumbnail?id=1VJ7lTQ09OcYStb6eXjFie3rl6hpO6z6C&sz=w800" alt="Reel Viral Maquinadevapor" loading="lazy">
+                                    <div class="media-overlay">
+                                        <div class="media-play-circle" id="mqdvPlayIcon" style="width: 48px; height: 48px;">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                                        </div>
+                                        <div class="media-bottom-info">
+                                            <p class="media-title" id="mqdvPreviewTitle" style="font-size: 0.84rem;">Reel Viral — Gol de Messi</p>
+                                            <span class="media-sub">Clic para reproducir</span>
+                                        </div>
                                     </div>
-                                    <div class="media-bottom-info">
-                                        <p class="media-title" id="mqdvPreviewTitle">Métricas verificadas @maquinadevapor.ok</p>
-                                        <span class="media-sub" id="mqdvPreviewSub">Clic para ampliar o reproducir los reels</span>
+                                </div>
+
+                                <div class="media-card" style="aspect-ratio: 9 / 13;" onclick="openMediaSet('maquinadevapor', 2)">
+                                    <img src="https://drive.google.com/thumbnail?id=1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc&sz=w1000" alt="Captura verificada 1 millón de reproducciones Maquinadevapor" loading="lazy">
+                                    <div class="media-overlay">
+                                        <div class="media-play-circle" style="width: 44px; height: 44px;">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                        </div>
+                                        <div class="media-bottom-info">
+                                            <p class="media-title" style="font-size: 0.84rem;">Métricas Reales (+1M)</p>
+                                            <span class="media-sub">Clic para ampliar captura</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="reel-switcher" id="mqdvSwitcher">
-                                <button type="button" class="reel-pill active" onclick="selectCasePreview('maquinadevapor', 0, this)">📊 Captura +1M</button>
-                                <button type="button" class="reel-pill" onclick="selectCasePreview('maquinadevapor', 1, this)">▶ Reel Gol de Messi</button>
-                                <button type="button" class="reel-pill" onclick="selectCasePreview('maquinadevapor', 2, this)">▶ Reel Estudio MQDV</button>
+                                <button type="button" class="reel-pill active" onclick="selectCasePreview('maquinadevapor', 0, this)">▶ Reel Gol de Messi</button>
+                                <button type="button" class="reel-pill" onclick="selectCasePreview('maquinadevapor', 1, this)">▶ Reel Estudio MQDV</button>
                             </div>
                         </div>
                     </div>
@@ -1203,9 +1217,9 @@
             maquinadevapor: {
                 kicker: 'MAQUINADEVAPOR · +1.000.000 Reproducciones',
                 items: [
-                    { id: '1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc', title: 'Métricas Verificadas (+1M Views · 85.5K Likes)', label: 'Captura +1M', type: 'image', ratio: 'landscape' },
                     { id: '1VJ7lTQ09OcYStb6eXjFie3rl6hpO6z6C', title: 'Reel Viral — Gol de Messi', label: 'Reel Gol de Messi', type: 'video', ratio: 'vertical' },
-                    { id: '1oMtWh0S0ArKbYZ4UtyIs1VEwnHo1cwdb', title: 'Reel 1 — Estudio MQDV', label: 'Reel Estudio MQDV', type: 'video', ratio: 'vertical' }
+                    { id: '1oMtWh0S0ArKbYZ4UtyIs1VEwnHo1cwdb', title: 'Reel 1 — Estudio MQDV', label: 'Reel Estudio MQDV', type: 'video', ratio: 'vertical' },
+                    { id: '1bCcMOGrkQbpX_aRa0a2dW7wG1OolSyBc', title: 'Métricas Verificadas (+1M Views · 85.5K Likes)', label: 'Captura +1M', type: 'image', ratio: 'landscape' }
                 ]
             },
             chalintech: {
