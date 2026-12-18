@@ -69,6 +69,31 @@ body {
   pointer-events: none;
 }
 
+/* Global layering so content sits cleanly above the fixed interactive hex canvas */
+.container,
+.container-wide,
+.hero-content,
+.details-container,
+.invoice-page-wrap,
+footer .container {
+  position: relative;
+  z-index: 2;
+}
+
+.card,
+.booking-section,
+.port-frame,
+.profile-sidebar,
+.profile-content,
+.login-card,
+.register-card,
+.details-card,
+.invoice-sheet,
+.gate-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
 /* Typography & Layout */
 h1, h2, h3 {
   font-weight: 800;
