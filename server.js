@@ -1151,7 +1151,58 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use('/uploads', express.static(join(__dirname, 'uploads')));
 
+// --- SUBDOMINIO AISLADO PARA LANDING DE TRABAJOS (trabajos.birraverde.com) ---
+const ALLOWED_STATIC_ASSET_RE = /\.(css|js|mjs|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot|map)$/i;
+
+const isTrabajosSubdomain = (req) => {
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase()
+    .replace(/:\d+$/, '');
+  if (rawHost.startsWith('trabajos.')) return true;
+  const extraHosts = String(process.env.TRABAJOS_SUBDOMAINS || '')
+    .split(',')
+    .map(s => s.trim().toLowerCase())
+    .filter(Boolean);
+  return extraHosts.includes(rawHost);
+};
+
 app.use((req, res, next) => {
+  if (!isTrabajosSubdomain(req)) return next();
+
+  // Permitir únicamente assets estáticos (CSS, JS, imágenes, fuentes) necesarios para la landing
+  if (ALLOWED_STATIC_ASSET_RE.test(req.path) || req.path.startsWith('/assets/')) {
+    return next();
+  }
+
+  // Bloquear acceso a endpoints de la aplicación interna desde el subdominio comercial
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'No disponible en este subdominio.' });
+  }
+
+  // Cualquier ruta distinta de la raíz redirige a '/' del subdominio (sin acceso a otros apartados)
+  if (req.path !== '/' && req.path !== '/index.html') {
+    return res.redirect(302, '/');
+  }
+
+  const trabajosFile = join(__dirname, 'dist', 'trabajos', 'index.html');
+  if (!fs.existsSync(trabajosFile)) {
+    return res.status(503).send('Landing en mantenimiento.');
+  }
+
+  const html = fs
+    .readFileSync(trabajosFile, 'utf8')
+    .replace('<head>', '<head><script>window.__BV_STANDALONE__=true;</script>');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  return res.send(html);
+});
+
+// Redirección limpia del nombre anterior /portafolio -> /trabajos/
+app.use((req, res, next) => {
+  if (req.path === '/portafolio' || req.path === '/portafolio/') {
+    return res.redirect(301, '/trabajos/');
+  }
   if (req.path === '/index.html') {
     return res.redirect(301, '/' + (Object.keys(req.query).length ? '?' + new URLSearchParams(req.query).toString() : ''));
   }

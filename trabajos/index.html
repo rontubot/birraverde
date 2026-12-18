@@ -3,11 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio | Birraverde Studio</title>
-    <meta name="description" content="Portafolio comercial oficial de Birraverde Studio. Producción audiovisual, marketing digital, gestión integral 360° y desarrollo web.">
+    <title>Trabajos | Birraverde Studio</title>
+    <meta name="description" content="Trabajos y dossier comercial de Birraverde Studio. Producción audiovisual, marketing digital, gestión integral 360° y desarrollo web.">
     <link rel="stylesheet" href="/src/style.css">
     <link rel="icon" type="image/png" href="/isotipo.png">
+    <script>
+        (function () {
+            var host = (window.location.hostname || '').toLowerCase();
+            var q = new URLSearchParams(window.location.search);
+            if (window.__BV_STANDALONE__ || host.indexOf('trabajos.') === 0 || q.get('standalone') === '1') {
+                window.__BV_STANDALONE__ = true;
+                document.documentElement.classList.add('is-standalone');
+            }
+        })();
+    </script>
     <style>
+        html.is-standalone .main-domain-only { display: none !important; }
+        html:not(.is-standalone) .standalone-only { display: none !important; }
+        html.is-standalone #bvNavRightControls { display: none !important; }
         .tech-grid-bg {
             position: fixed;
             inset: 0;
@@ -708,16 +721,22 @@
 
     <nav>
         <div class="container">
-            <a href="/" class="logo">
+            <a href="/" class="logo" id="brandLogoLink">
                 <img src="/birraverde.png" alt="Birraverde">
             </a>
             <ul class="nav-links" id="navLinks">
-                <li><a href="/">Inicio</a></li>
-                <li><a href="/servicios/">Servicios</a></li>
-                <li><a href="/sello/">Sello</a></li>
-                <li><a href="/portafolio/" style="color: var(--primary);">Portafolio</a></li>
-                <li><a href="/sala/">Reservar Sala</a></li>
-                <li><a href="/login" id="navAuthLink" class="btn btn-outline" style="padding: 0.5rem 1.5rem">Iniciar Sesión</a></li>
+                <li class="main-domain-only"><a href="/">Inicio</a></li>
+                <li class="main-domain-only"><a href="/servicios/">Servicios</a></li>
+                <li class="main-domain-only"><a href="/sello/">Sello</a></li>
+                <li class="main-domain-only"><a href="/trabajos/" style="color: var(--primary);">Trabajos</a></li>
+                <li class="main-domain-only"><a href="/sala/">Reservar Sala</a></li>
+                <li class="main-domain-only"><a href="/login" id="navAuthLink" class="btn btn-outline" style="padding: 0.5rem 1.5rem">Iniciar Sesión</a></li>
+
+                <li class="standalone-only"><a href="#slide-2">Nosotros</a></li>
+                <li class="standalone-only"><a href="#slide-3">Casos</a></li>
+                <li class="standalone-only"><a href="#slide-6">Marcas &amp; B2B</a></li>
+                <li class="standalone-only"><a href="#slide-7">Metodología</a></li>
+                <li class="standalone-only"><a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.48rem 1.25rem; font-size: 0.85rem;">Contactar ↗</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Menú">
                 <span></span><span></span><span></span>
@@ -740,7 +759,7 @@
     <!-- 01: PORTADA -->
     <section id="slide-1" class="port-hero port-slide">
         <div class="port-hero-inner">
-            <span class="port-badge">Dossier Comercial &amp; Portafolio</span>
+            <span class="port-badge">Dossier Comercial &amp; Trabajos</span>
             <img src="/birraverde.png" alt="Birraverde Studio" class="port-hero-logo">
             <h1>Producción Audiovisual, Marketing y <span>Desarrollo 360°</span></h1>
             <p class="port-hero-sub">
@@ -780,7 +799,8 @@
                             </div>
                             <div class="btn-group">
                                 <button type="button" class="btn btn-primary btn-sm-port" onclick="openProjectsModal()">Explorar Todos los Proyectos ↗</button>
-                                <a href="/sala/" class="btn btn-outline btn-sm-port">Reservar Sala</a>
+                                <a href="/sala/" class="btn btn-outline btn-sm-port main-domain-only">Reservar Sala</a>
+                                <a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port standalone-only">Contactar @birraverde ↗</a>
                             </div>
                         </div>
 
@@ -1128,7 +1148,7 @@
 
                     <div class="btn-group">
                         <button type="button" class="btn btn-primary btn-sm-port" onclick="openProjectsModal()">Explorar Catálogo Completo (10 Proyectos) ↗</button>
-                        <a href="/sala/" class="btn btn-outline btn-sm-port">Reservar Sala</a>
+                        <a href="/sala/" class="btn btn-outline btn-sm-port main-domain-only">Reservar Sala</a>
                         <a href="https://www.instagram.com/birraverde" target="_blank" rel="noopener" class="btn btn-outline btn-sm-port">Contactar @birraverde ↗</a>
                     </div>
                 </div>
@@ -1155,7 +1175,7 @@
                     <img src="/birraverde.png" alt="Birraverde" style="height: 34px;">
                     <span class="port-badge" style="margin: 0;">15 Piezas Audiovisuales</span>
                 </div>
-                <button type="button" class="btn btn-outline btn-sm-port" onclick="closeProjectsModal()">✕ Volver al Portafolio</button>
+                <button type="button" class="btn btn-outline btn-sm-port" onclick="closeProjectsModal()">✕ Volver a Trabajos</button>
             </div>
 
             <h2 class="port-h2" style="margin-bottom: 0.4rem;">Catálogo de <span>Proyectos</span></h2>
@@ -1508,6 +1528,12 @@
             });
             dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
         });
+
+        // Standalone mode: logo scrolls to top instead of leaving landing page
+        if (window.__BV_STANDALONE__) {
+            const logoLink = document.getElementById('brandLogoLink');
+            if (logoLink) logoLink.setAttribute('href', '#slide-1');
+        }
 
         // Mobile Hamburger Menu
         const hamburger = document.getElementById('hamburger');

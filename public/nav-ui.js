@@ -445,6 +445,7 @@
   };
 
   const initNavUI = () => {
+    if (document.documentElement.classList.contains('is-standalone') || window.__BV_STANDALONE__) return;
     injectStyles();
 
     const token = localStorage.getItem('birraverde_token');
