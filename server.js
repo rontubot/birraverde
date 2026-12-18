@@ -1177,11 +1177,18 @@ const sendTrabajosPresentacion = (res) => {
     .readFileSync(trabajosFile, 'utf8')
     .replace('<head>', '<head><script>window.__BV_PRESENTACION__=true;</script>');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   return res.send(html);
 };
 
 app.use((req, res, next) => {
   if (!isTrabajosSubdomain(req)) return next();
+
+  // Evitar contenido duplicado en buscadores para el subdominio comercial aislado
+  if (req.path === '/robots.txt') {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    return res.send('User-agent: *\nDisallow: /\n');
+  }
 
   // Permitir únicamente assets estáticos (CSS, JS, imágenes, fuentes) necesarios para la landing
   if (ALLOWED_STATIC_ASSET_RE.test(req.path) || req.path.startsWith('/assets/')) {

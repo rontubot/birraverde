@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /servicios/
+Allow: /sello/
+Allow: /trabajos/
+Allow: /sala/
+
+Disallow: /perfil/
+Disallow: /factura/
+Disallow: /movimiento/
+Disallow: /session
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /trabajos/presentacion
+Disallow: /api/
+
+Sitemap: https://birraverde.com/sitemap.xml
